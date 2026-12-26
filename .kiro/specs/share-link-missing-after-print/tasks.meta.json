@@ -1,0 +1,179 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add `ShareLinkAfterPrintTests.cs` with a local HTML fixture that has a share button outside the canvas": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287194847
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287206186
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287354118
+      }
+    ],
+    "2.1 Confirm `PrintPageIntegrationTests` and `DownloadStrategyBugConditionProperties` pass on unfixed code": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195158
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287357995
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287430635
+      }
+    ],
+    "2.2 Add a test that a fixture without a share button still yields a null link and a PDF": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195304
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287434518
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287578444
+      }
+    ],
+    "3.1 Implement `RestorePageAfterPrintAsync` in `MicrosoftProvider.Download.cs`": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195416
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287582528
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287615223
+      }
+    ],
+    "3.2 Call it in the `PrintPage` branch of `DownloadAsync` after the PDF is saved and before `ReadShareLinkAsync`": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195527
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287621087
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287647181
+      }
+    ],
+    "3.3 Write a warning to `Console.Error` when the share link is null after the share step": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195637
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287653142
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287683817
+      }
+    ],
+    "3.4 Verify the exploration test now passes": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195752
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287684994
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287727998
+      }
+    ],
+    "3.5 Verify the preservation tests still pass": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195902
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287732615
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287773783
+      }
+    ],
+    "4. Checkpoint: run the full test suite": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287195990
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287779049
+      },
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798288065005
+      }
+    ],
+    "1. Write the bug condition exploration test": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287354279
+      }
+    ],
+    "2. Write preservation tests (before the fix)": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287578622
+      }
+    ],
+    "3. Implement the fix": [
+      {
+        "executionId": "96c066e7-891a-4301-90f6-e5c4f1b9f1c1",
+        "chatSessionId": "sess_fb3073c9-e14b-42ec-8449-fc132e8f3468",
+        "timestamp": 1798287773875
+      }
+    ]
+  }
+}

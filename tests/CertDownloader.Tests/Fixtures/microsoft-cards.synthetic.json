@@ -1,0 +1,13 @@
+{
+  "_note": "PARTLY SYNTHETIC. URL shapes follow the Playwright recording (users/<username>/credentials/certification/<slug>?tab=credentials-tab); titles, dates and the dedupe/junk cards are invented because the card DOM was never captured. Replace with real captures when available.",
+  "pageUrl": "https://learn.microsoft.com/en-us/users/berviantoleo/credentials",
+  "cards": [
+    { "href": "/en-us/users/berviantoleo/credentials/certification/azure-ai-engineer?tab=credentials-tab", "title": "  Microsoft Certified:\n   Azure AI Engineer Associate ", "dateText": "March 5, 2023", "dateAttribute": "2023-03-05" },
+    { "href": "/en-us/users/berviantoleo/credentials/certification/azure-fundamentals", "title": "Azure Fundamentals", "dateText": "Earned on: Jan 12, 2022", "dateAttribute": null },
+    { "href": "https://learn.microsoft.com/de-de/users/berviantoleo/credentials/certification/azure-ai-engineer", "title": "Duplicate of first card", "dateText": "March 5, 2023", "dateAttribute": null },
+    { "href": null, "title": "Power Platform Fundamentals", "dateText": "not a date", "dateAttribute": null },
+    { "href": "javascript:void(0)", "title": "Data Fundamentals", "dateText": null, "dateAttribute": null },
+    { "href": "   ", "title": "   ", "dateText": "March 5, 2023", "dateAttribute": null },
+    { "href": null, "title": null, "dateText": null, "dateAttribute": null }
+  ]
+}
