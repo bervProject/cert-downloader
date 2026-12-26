@@ -1,0 +1,24 @@
+# Downloaded evidence and manifests
+output/
+
+# Browser profiles (cookies, session data)
+profiles/
+**/profiles/
+
+# Diagnostics
+_diagnostics/
+
+# Build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+publish/
+TestResults/
+*.nupkg
+
+# IDE and user files
+.vs/
+.idea/
+*.user
+*.suo

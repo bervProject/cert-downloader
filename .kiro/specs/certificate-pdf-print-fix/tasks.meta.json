@@ -1,0 +1,196 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add a property test for `ChooseStrategy` that expects `PrintPage` for null, empty, and whitespace selectors": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283861429
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283871966
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284072826
+      }
+    ],
+    "2.1 Add a property test that any non-blank selector chooses `ClickDownloadControl`": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283861659
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284080439
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284138831
+      }
+    ],
+    "2.2 Confirm the existing selector default and override tests still pass": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283861776
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284144347
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284176584
+      }
+    ],
+    "3.1 Add `DownloadStrategy` and `ChooseStrategy` in `MicrosoftProvider.Download.cs`": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283861861
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284181228
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284225966
+      }
+    ],
+    "3.2 Replace the blank-selector exception with the strategy branch": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283861954
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284231801
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284274490
+      }
+    ],
+    "3.3 Update the `certificateDownload` comments in `MicrosoftSelectors.cs` and the README to say it is an optional override": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283862097
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284280131
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284312370
+      }
+    ],
+    "3.4 Verify the exploration test now passes": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283862175
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284319954
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284350786
+      }
+    ],
+    "3.5 Verify the preservation tests still pass": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283862244
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284321140
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284351202
+      }
+    ],
+    "3.6 Add an integration test that prints a local HTML fixture and checks the output starts with `%PDF-`": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283862327
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284359891
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284446121
+      }
+    ],
+    "4. Checkpoint: run the full test suite": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798283862412
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284451927
+      },
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284707805
+      }
+    ],
+    "1. Write the bug condition exploration test": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284072905
+      }
+    ],
+    "2. Write preservation tests (before the fix)": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284176673
+      }
+    ],
+    "3. Implement the fix": [
+      {
+        "executionId": "c83b590d-39a0-472c-be2b-f3ae6be2cda6",
+        "chatSessionId": "sess_93a07dd7-8d16-48b4-a38f-1fcd88b5a8ab",
+        "timestamp": 1798284446223
+      }
+    ]
+  }
+}

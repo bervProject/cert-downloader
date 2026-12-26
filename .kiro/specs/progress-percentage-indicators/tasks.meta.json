@@ -1,0 +1,474 @@
+{
+  "pbtResults": {
+    "4.3 Write property test for percentage formula and bounds": {
+      "status": "passed",
+      "lastRunTimestamp": 1798285975447
+    },
+    "4.4 Write property test for no percentage without a usable total": {
+      "status": "passed",
+      "lastRunTimestamp": 1798286055098
+    },
+    "4.5 Write property test for non-interactive throttling": {
+      "status": "passed",
+      "lastRunTimestamp": 1798286127053
+    },
+    "1.4 Write property test for download start total": {
+      "status": "passed",
+      "lastRunTimestamp": 1798286135934
+    },
+    "1.5 Write property test for completed count increments": {
+      "status": "passed",
+      "lastRunTimestamp": 1798286203861
+    },
+    "2.4 Write property test for one list update per page with cumulative counts": {
+      "status": "passed",
+      "lastRunTimestamp": 1798286214708
+    },
+    "1.7 Write property test that the receiver does not change results": {
+      "status": "passed",
+      "lastRunTimestamp": 1798286227303
+    },
+    "1.6 Write property test for title in begin-download updates": {
+      "status": "passed",
+      "lastRunTimestamp": 1798286257493
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `ProgressPhase` and `ProgressUpdate` in `CertDownloader.Core/ProgressUpdate.cs`": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285766691
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285778220
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285895596
+      }
+    ],
+    "1.2 Add default interface method `ListAsync(IProgress<ProgressUpdate>?, CancellationToken)` to `ICertificationProvider`": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767007
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285902251
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285987035
+      }
+    ],
+    "1.3 Add optional `progress` parameter to `DownloadOrchestrator.RunAsync` with a guarded `Report` helper and the update sequence from the design": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767116
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285904808
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285987844
+      }
+    ],
+    "1.4 Write property test for download start total": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767233
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286077012
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286151100
+      }
+    ],
+    "1.5 Write property test for completed count increments": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767389
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286160779
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286270281
+      }
+    ],
+    "1.6 Write property test for title in begin-download updates": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767521
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286162629
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286272175
+      }
+    ],
+    "1.7 Write property test that the receiver does not change results": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767593
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286164260
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286271472
+      }
+    ],
+    "1.8 Write example test for the initial List update": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767681
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286276743
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286325027
+      }
+    ],
+    "2.1 Add default `GetTotalPagesAsync` to `ICertificationPageSource` and an optional `progress` parameter to `PagedListCollector.CollectAsync` that reports once per page": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767787
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285906721
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285988684
+      }
+    ],
+    "2.2 Implement `GetTotalPagesAsync` in `PlaywrightPageSource` from the highest numeric page button, returning `null` when none parses": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767907
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286078577
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286151623
+      }
+    ],
+    "2.3 Implement the progress `ListAsync` overload in `MicrosoftProvider` and make the existing overload delegate to it": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285767997
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286080494
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286152471
+      }
+    ],
+    "2.4 Write property test for one list update per page with cumulative counts": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768098
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286166093
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286272607
+      }
+    ],
+    "2.5 Write example tests for total present and total absent": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768250
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286167607
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286270875
+      }
+    ],
+    "3. Checkpoint": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768388
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286331475
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286378570
+      }
+    ],
+    "4.1 Create `ProgressFormatter` with `Percentage` and `Format`": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768513
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285780117
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285896130
+      }
+    ],
+    "4.2 Create `ConsoleProgressReporter` with interactive redraw, non-interactive throttled lines, locking, idempotent `Complete` and `Dispose`": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768667
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285908801
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285989328
+      }
+    ],
+    "4.3 Write property test for percentage formula and bounds": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768759
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285910864
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285989871
+      }
+    ],
+    "4.4 Write property test for no percentage without a usable total": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768843
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286002804
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286068552
+      }
+    ],
+    "4.5 Write property test for non-interactive throttling": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285768916
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286082346
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286153089
+      }
+    ],
+    "4.6 Write example tests for redraw versus new lines, phase-end line break and stderr-only output": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285769020
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286083845
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286153580
+      }
+    ],
+    "5.1 Add the `--no-progress` option and reporter creation (`!Console.IsErrorRedirected`) to `DownloadCommand` and `ListCommand`, disposing the reporter before any summary, listing or error output": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285769153
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286383430
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286433399
+      }
+    ],
+    "5.2 Write example test for `--no-progress` producing no progress output": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285769226
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286437867
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286495222
+      }
+    ],
+    "5.3 Document the progress output and `--no-progress` in `README.md`": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285769310
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286439038
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286494802
+      }
+    ],
+    "6. Final checkpoint": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798285769395
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286502480
+      },
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286553326
+      }
+    ],
+    "4. Build the CLI progress renderer": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286153702
+      }
+    ],
+    "2. Report list progress from the Microsoft provider": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286272732
+      }
+    ],
+    "1. Add core progress types and orchestrator reporting": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286325120
+      }
+    ],
+    "5. Wire the commands": [
+      {
+        "executionId": "37d29e6f-d06b-4162-a3f1-4af6a784ca8e",
+        "chatSessionId": "sess_5d58a763-fec0-4991-a322-27bcb1fc64d9",
+        "timestamp": 1798286495334
+      }
+    ]
+  }
+}

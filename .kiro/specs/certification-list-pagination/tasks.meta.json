@@ -1,0 +1,200 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Falsifiable after 1 test (2 shrinks): (pageSeed=0uy, cardSeed=0uy), i.e. 2 pages x 1 card. Unfixed loop returned only page 1 (1 of 2 certifications) with no error.",
+      "lastRunTimestamp": 1798279426200
+    },
+    "2. Write preservation property tests (BEFORE implementing the fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1798279496692
+    },
+    "3.5 Verify the bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1798279736893
+    },
+    "3.6 Add the failure-to-advance property test": {
+      "status": "passed",
+      "lastRunTimestamp": 1798279782011
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279351517
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279363985
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279438788
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing the fix)": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279351744
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279446346
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279509044
+      }
+    ],
+    "3.1 Add the `paginationNext` selector": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279351893
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279515238
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279570865
+      }
+    ],
+    "3.2 Add the collector and page-source abstraction": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279351967
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279577223
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279641010
+      }
+    ],
+    "3.3 Implement the Playwright page source and wire it into `ListAsync`": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279352084
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279645966
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279686117
+      }
+    ],
+    "3.4 Document the new selector": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279352218
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279687604
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279705730
+      }
+    ],
+    "3.5 Verify the bug condition exploration test now passes": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279352289
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279710887
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279749929
+      }
+    ],
+    "3.6 Add the failure-to-advance property test": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279352369
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279752097
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279792830
+      }
+    ],
+    "3.7 Verify preservation tests still pass": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279352450
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279794266
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279820465
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279352533
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279826429
+      },
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279848550
+      }
+    ],
+    "3. Fix for first-page-only certification listing": [
+      {
+        "executionId": "ccdcd94a-0381-4ba0-8334-63062f9da677",
+        "chatSessionId": "sess_fe590695-52ed-4a48-bc08-ef7e98087284",
+        "timestamp": 1798279820575
+      }
+    ]
+  }
+}

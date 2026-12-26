@@ -1,0 +1,13 @@
+{
+  "outputDirectory": "output",
+  "profilesDirectory": null,
+  "headless": true,
+  "navigationTimeoutSeconds": 60,
+  "maxAttempts": 3,
+  "providers": {
+    "microsoft": {
+      "credentialsUrl": "https://learn.microsoft.com/en-us/users/me/credentials",
+      "selectors": {}
+    }
+  }
+}
