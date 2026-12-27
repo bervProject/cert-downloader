@@ -24,6 +24,7 @@ public sealed class Back4AppClient : IBack4AppClient
     internal const int PageSize = 1000;
     private const string AppIdHeader = "X-Parse-Application-Id";
     private const string ApiKeyHeader = "X-Parse-REST-API-Key";
+    private const string MasterKeyHeader = "X-Parse-Master-Key";
 
     private readonly HttpClient _http;
     private readonly Back4AppSettings _settings;
@@ -155,7 +156,14 @@ public sealed class Back4AppClient : IBack4AppClient
             {
                 using var request = requestFactory();
                 request.Headers.TryAddWithoutValidation(AppIdHeader, _settings.AppId);
-                request.Headers.TryAddWithoutValidation(ApiKeyHeader, _settings.RestApiKey);
+                if (_settings.MasterKey is { } masterKey)
+                {
+                    request.Headers.TryAddWithoutValidation(MasterKeyHeader, masterKey);
+                }
+                else
+                {
+                    request.Headers.TryAddWithoutValidation(ApiKeyHeader, _settings.RestApiKey);
+                }
                 response = await _http.SendAsync(request, ct).ConfigureAwait(false);
             }
             catch (HttpRequestException ex)
@@ -215,7 +223,7 @@ public sealed class Back4AppClient : IBack4AppClient
 
     private string Scrub(string text)
     {
-        foreach (var secret in new[] { _settings.RestApiKey, _settings.AppId })
+        foreach (var secret in new[] { _settings.MasterKey, _settings.RestApiKey, _settings.AppId })
         {
             if (!string.IsNullOrEmpty(secret))
             {

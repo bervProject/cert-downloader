@@ -36,7 +36,9 @@ internal static class SyncCommand
         {
             // Settings first: configuration errors must occur before any network access.
             var settings = Back4AppSettings.FromEnvironment(getEnv);
-            secrets = [settings.AppId, settings.RestApiKey];
+            secrets = settings.MasterKey is null
+                ? [settings.AppId, settings.RestApiKey]
+                : [settings.AppId, settings.RestApiKey, settings.MasterKey];
             var reporter = new SyncReporter(stdout, secrets);
 
             var outputDir = output ?? ConfigurationLoader.Load(configPath).OutputDirectory;

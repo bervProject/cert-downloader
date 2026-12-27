@@ -117,7 +117,8 @@ Credentials are read from the environment, never from a file. The application id
 | Variable | Meaning |
 |---|---|
 | `BACK4APP_APP_ID` | Back4App application id. Required. |
-| `BACK4APP_REST_API_KEY` | Back4App REST API key. Required. |
+| `BACK4APP_REST_API_KEY` | Back4App REST API key. Required unless `BACK4APP_MASTER_KEY` is set. |
+| `BACK4APP_MASTER_KEY` | Optional Back4App master key. When set, it is sent instead of the REST API key, which bypasses class-level permissions and ACLs. Use it when the class is locked to public writes (`Permission denied (code 101)`). It grants full access to the app: keep it out of shell history, scripts and CI logs. It is never printed. |
 | `BACK4APP_SERVER_URL` | Parse server URL. Must be an absolute HTTPS URL. Default `https://parseapi.back4app.com`. |
 | `BACK4APP_CLASS_NAME` | Parse class that holds the records. Default `Certification`. |
 
