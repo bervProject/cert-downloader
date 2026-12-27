@@ -34,6 +34,8 @@ public sealed class MicrosoftSelectors
         public const string ShareCopyButton = "shareCopyButton";
         public const string ShareLinkField = "shareLinkField";
         public const string ShareClose = "shareClose";
+        public const string StartDate = "startDate";
+        public const string ExpirationDate = "expirationDate";
     }
 
     private static readonly IReadOnlyDictionary<string, string> Defaults =
@@ -74,6 +76,12 @@ public sealed class MicrosoftSelectors
             [Names.ShareLinkField] = "",
             // OBSERVED: GetByRole(Button, Name = "Close") closes the share dialog.
             [Names.ShareClose] = "role=button[name=\"Close\"]",
+            // NOT OBSERVED: selector for the element on the detail page showing the start (issued) date.
+            // Empty means no date is read from the page. Fill via providers.microsoft.selectors.startDate.
+            [Names.StartDate] = "",
+            // NOT OBSERVED: selector for the element on the detail page showing the expiration date.
+            // Empty means no date is read from the page. Fill via providers.microsoft.selectors.expirationDate.
+            [Names.ExpirationDate] = "",
         };
 
     private readonly Dictionary<string, string> _effective;
@@ -104,6 +112,8 @@ public sealed class MicrosoftSelectors
     public string ShareCopyButton => Get(Names.ShareCopyButton);
     public string ShareLinkField => Get(Names.ShareLinkField);
     public string ShareClose => Get(Names.ShareClose);
+    public string StartDate => Get(Names.StartDate);
+    public string ExpirationDate => Get(Names.ExpirationDate);
 
     /// <summary>The pagination button selector for a 1-based page number.</summary>
     public string PageButton(int pageNumber) =>

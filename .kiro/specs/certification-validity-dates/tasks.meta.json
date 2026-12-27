@@ -1,0 +1,462 @@
+{
+  "pbtResults": {
+    "1.3 Write property test for manifest round trip with dates": {
+      "status": "passed",
+      "lastRunTimestamp": 1798356933825
+    },
+    "3.3 Write property test for supported date text": {
+      "status": "passed",
+      "lastRunTimestamp": 1798356946050
+    },
+    "3.4 Write property test for unrecognized date text": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357030124
+    },
+    "1.4 Write property test for serialized date shape": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357034474
+    },
+    "1.5 Write property test for orchestrator date storage": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357114463
+    },
+    "4.4 Write property test for create payloads": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357230682
+    },
+    "4.5 Write property test for update payloads": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357233274
+    },
+    "3.5 Write property test for start date resolution": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357240796
+    },
+    "4.7 Write property test for planner classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357350848
+    },
+    "4.6 Write property test for mapping round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357351124
+    },
+    "4.8 Write property test for sync idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1798357352213
+    }
+  },
+  "executionHistory": {
+    "1.1 Add `DateOnly? StartDate = null, DateOnly? ExpirationDate = null` as trailing parameters of `ManifestEntry` and `DownloadedEvidence`": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356801610
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356817580
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356888451
+      }
+    ],
+    "1.2 Update `DownloadOrchestrator.DownloadOneAsync` to set `StartDate = evidence.StartDate ?? cert.EarnedOn` and `ExpirationDate = evidence.ExpirationDate`": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803023
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356894577
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356961168
+      }
+    ],
+    "1.3 Write property test for manifest round trip with dates": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803204
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356895926
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356961330
+      }
+    ],
+    "1.4 Write property test for serialized date shape": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803442
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356969541
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357051696
+      }
+    ],
+    "1.5 Write property test for orchestrator date storage": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803516
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357057246
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357134736
+      }
+    ],
+    "1.6 Write example tests for legacy manifest loading, skip without `--force`, and `--force` replacing dates": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803624
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357058636
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357135413
+      }
+    ],
+    "2. Checkpoint: core model and orchestrator": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803764
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357145017
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357286463
+      }
+    ],
+    "3.1 Add `startDate` and `expirationDate` to `MicrosoftSelectors` (names, empty defaults, properties)": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803848
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356897521
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356961909
+      }
+    ],
+    "3.2 Add `ResolveStartDate` and `ReadDateAsync` to `MicrosoftProvider.Download.cs`, and call them in `DownloadAsync` after navigation and before the print step": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356803932
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357061033
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357136307
+      }
+    ],
+    "3.3 Write property test for supported date text": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804032
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356899126
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356962441
+      }
+    ],
+    "3.4 Write property test for unrecognized date text": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804140
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356970823
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357051939
+      }
+    ],
+    "3.5 Write property test for start date resolution": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804302
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357146034
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357286693
+      }
+    ],
+    "3.6 Write example tests for selector defaults and overrides, and for date reading with a matching, missing, blank and throwing selector": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804404
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357148119
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357287054
+      }
+    ],
+    "4.1 Add `DateOnly? StartDate = null, DateOnly? ExpirationDate = null` to `RemoteRecord` and compare both in `SyncPlanner.IsSame`": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804485
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356900674
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356963201
+      }
+    ],
+    "4.2 Update `RecordMapper`: add `startDate` and `expirationDate` to create and update payloads, add `ToParseDate(DateOnly)` and a lenient `ReadDateOnly`, and read both in `FromJson`": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804574
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356972702
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357052472
+      }
+    ],
+    "4.3 Update `FakeBack4AppClient` and the sync test generators to store and generate the two dates": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804697
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357062242
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357136765
+      }
+    ],
+    "4.4 Write property test for create payloads": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804849
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357149445
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357287795
+      }
+    ],
+    "4.5 Write property test for update payloads": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356804952
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357150606
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357287983
+      }
+    ],
+    "4.6 Write property test for mapping round trip": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356805051
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357292563
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357366897
+      }
+    ],
+    "4.7 Write property test for planner classification": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356805141
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357293829
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357367106
+      }
+    ],
+    "4.8 Write property test for sync idempotence": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356805260
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357295749
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357367554
+      }
+    ],
+    "5. Checkpoint: provider and sync": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356805385
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357372342
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357432021
+      }
+    ],
+    "6. Update the README": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798356805490
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357297068
+      },
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357366627
+      }
+    ],
+    "1. Add validity dates to the core model and download flow": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357135580
+      }
+    ],
+    "3. Read validity dates in the Microsoft provider": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357287168
+      }
+    ],
+    "4. Synchronize validity dates to Back4App": [
+      {
+        "executionId": "dcfc110b-e3c2-4eaf-9907-43f9900411a8",
+        "chatSessionId": "sess_c5a24b14-4bdb-4af3-ab86-4588de4c9abe",
+        "timestamp": 1798357367682
+      }
+    ]
+  }
+}

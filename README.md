@@ -51,9 +51,11 @@ Settings are read from `certdownloader.json` in the current directory. If the fi
 | `providers.microsoft.credentialsUrl` | Your own credentials page, `https://learn.microsoft.com/en-us/users/<username>/credentials`. Replace `<username>` with your Learn profile name. If unset, the default is `/users/me/credentials`. |
 | `providers.microsoft.selectors` | Playwright selector overrides, keyed by name. Blank values are ignored. |
 
-Selector names: `certificationsTab`, `certificationsViewAll`, `detailLink`, `paginationNext`, `paginationPageButton`, `title`, `date`, `certificateDownload`, `certificateCanvas`, `shareButton`, `shareCopyButton`, `shareLinkField`, `shareClose`. `paginationNext` is the next-page control and is tried first; the numbered `paginationPageButton` is the fallback. Defaults are in `src/CertDownloader.Providers.Microsoft/MicrosoftSelectors.cs`.
+Selector names: `certificationsTab`, `certificationsViewAll`, `detailLink`, `paginationNext`, `paginationPageButton`, `title`, `date`, `startDate`, `expirationDate`, `certificateDownload`, `certificateCanvas`, `shareButton`, `shareCopyButton`, `shareLinkField`, `shareClose`. `paginationNext` is the next-page control and is tried first; the numbered `paginationPageButton` is the fallback. Defaults are in `src/CertDownloader.Providers.Microsoft/MicrosoftSelectors.cs`.
 
 `certificateDownload` is an optional override. When it is empty (the default), only the certificate canvas on the detail page (`certificateCanvas`, default `[data-test-id="credential-hero"]`) is printed, to a one-page A4 landscape PDF, scaled to fit and centered inside 10 mm margins. The rest of the page (header, badge panel, skills) is left out. Set `certificateDownload` to a selector for a download control to click and download instead. Use `explore` to find one.
+
+`startDate` and `expirationDate` read the validity dates from the certification detail page. Both default to empty until the page markup is captured, so by default no date is read from the detail page. Text such as `Expires on: ...` is accepted. When `startDate` is empty or matches nothing, the earned date from the certification list is used as the start date. When `expirationDate` is empty, matches nothing, or is not a recognized date, the entry has no expiration date. A missing date never fails a download.
 
 `shareLinkField` defaults to empty because it was not captured from the live page. When empty, the link is read from the clipboard after clicking the copy button.
 
@@ -139,6 +141,10 @@ Each manifest entry becomes one object of the class, identified by `syncKey` (`<
 | `sha256` | String | SHA-256 of the PDF. |
 | `shareLink` | String | Share link. Omitted when the manifest has none, and deleted on update if it is removed. |
 | `downloadedAt` | Date | Download time (Parse Date, UTC). |
+| `startDate` | Date | Manifest `StartDate`, as 00:00:00.000 UTC of that date. Omitted when the manifest has none, and deleted on update if it is removed. |
+| `expirationDate` | Date | Manifest `ExpirationDate`, as 00:00:00.000 UTC of that date. Omitted when the manifest has none, and deleted on update if it is removed. |
+
+If the Back4App schema is locked (class-level permission to add fields is off), the fields are not created automatically. Add two columns of type Date, named `startDate` and `expirationDate`, to the class before syncing. A record is updated when either date differs from the manifest, so the first sync after adding dates updates only entries that have dates.
 
 ### Sync exit codes
 
@@ -161,7 +167,7 @@ output/
 
 Each certification gets its own folder. File names are sanitized, and the folder name includes a hash of the certification id, so identical titles do not collide.
 
-`manifest.json` has one entry per downloaded certification: id, title, relative PDF path, SHA-256, share link, and download time. It is written atomically. Downloads that are not valid PDFs are deleted and reported as failures, with no manifest entry.
+`manifest.json` has one entry per downloaded certification: id, title, relative PDF path, SHA-256, share link, download time, and the optional `StartDate` and `ExpirationDate`. Both dates are written as `yyyy-MM-dd`, or `null` when unknown. Many certifications never expire, so `ExpirationDate` is often `null`. Manifests written before these fields existed still load, with both dates empty. Existing entries get dates only through new downloads or `download --force`; entries skipped by a normal `download` are left unchanged. The manifest is written atomically. Downloads that are not valid PDFs are deleted and reported as failures, with no manifest entry.
 
 `output/` and browser profiles are excluded by `.gitignore`. Do not commit them.
 

@@ -6,7 +6,9 @@ public sealed record ManifestEntry(
     string RelativePdfPath,
     string Sha256,
     string? ShareLink,
-    DateTimeOffset DownloadedAt);
+    DateTimeOffset DownloadedAt,
+    DateOnly? StartDate = null,
+    DateOnly? ExpirationDate = null);
 
 public sealed record Manifest(
     string Provider,

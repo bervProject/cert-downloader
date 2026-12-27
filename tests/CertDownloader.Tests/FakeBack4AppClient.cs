@@ -109,6 +109,6 @@ public sealed class FakeBack4AppClient : IBack4AppClient
         var utc = e.DownloadedAt.UtcDateTime;
         utc = new DateTime(utc.Ticks - utc.Ticks % TimeSpan.TicksPerMillisecond, DateTimeKind.Utc);
         return new RemoteRecord(objectId, syncKey, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink,
-            new DateTimeOffset(utc));
+            new DateTimeOffset(utc), e.StartDate, e.ExpirationDate);
     }
 }

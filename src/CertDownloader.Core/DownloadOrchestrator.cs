@@ -188,7 +188,9 @@ public sealed class DownloadOrchestrator
                 relativePath,
                 hash,
                 evidence.ShareLink,
-                DateTimeOffset.UtcNow);
+                DateTimeOffset.UtcNow,
+                StartDate: evidence.StartDate ?? cert.EarnedOn,
+                ExpirationDate: evidence.ExpirationDate);
         }
         catch
         {

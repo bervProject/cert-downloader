@@ -21,8 +21,16 @@ public static class SyncIdempotenceGenerators
         Gen.Elements("p/a.pdf", "p/b.pdf").SelectMany(path =>
         Gen.Elements("aa", "bb").SelectMany(sha =>
         Gen.Elements<string?>(null, "https://x/1", "https://x/2").SelectMany(link =>
+        DateGen().SelectMany(start =>
+        DateGen().SelectMany(exp =>
         Gen.Choose(0, 5000).Select(ms =>
-            new ManifestEntry("id", title, path, sha, link, Baseline.AddMilliseconds(ms).AddTicks(ms % 7)))))));
+            new ManifestEntry("id", title, path, sha, link, Baseline.AddMilliseconds(ms).AddTicks(ms % 7),
+                start, exp))))))));
+
+    private static Gen<DateOnly?> DateGen() =>
+        Gen.Choose(0, 3000).SelectMany(d =>
+        Gen.Elements(true, false).Select(present =>
+            present ? (DateOnly?)new DateOnly(2020, 1, 1).AddDays(d) : null));
 
     public static Arbitrary<IdempotenceScenario> ScenarioArb() =>
         Gen.Choose(0, 120).SelectMany(n =>
@@ -50,12 +58,15 @@ public class SyncIdempotenceProperties
             var key = SyncKey.For(s.Provider, e.CertificationId);
             if (s.RemoteKinds[i] == 1)
             {
-                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt));
+                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt,
+                    e.StartDate, e.ExpirationDate));
             }
             else if (s.RemoteKinds[i] == 2)
             {
                 fake.Seed(new RemoteRecord("", key, e.Title + "!", e.RelativePdfPath, e.Sha256 + "!",
-                    e.ShareLink is null ? "https://other" : null, e.DownloadedAt.AddSeconds(1)));
+                    e.ShareLink is null ? "https://other" : null, e.DownloadedAt.AddSeconds(1),
+                    e.StartDate is null ? new DateOnly(2019, 1, 1) : null,
+                    e.ExpirationDate?.AddDays(1)));
             }
         }
         for (var o = 0; o < s.OrphanCount; o++)
@@ -70,6 +81,51 @@ public class SyncIdempotenceProperties
         var afterSecond = Snapshot(fake);
 
         return first.Failures.Count == 0
+            && second.Created == 0
+            && second.Updated == 0
+            && second.Unchanged == s.Entries.Length
+            && second.Failures.Count == 0
+            && afterFirst.SequenceEqual(afterSecond);
+    }
+
+    // Feature: certification-validity-dates, Property 11: Sync is idempotent with dates
+    // **Validates: Requirements 5.5**
+    [Property(MaxTest = 100, Arbitrary = new[] { typeof(SyncIdempotenceGenerators) })]
+    public bool Sync_WithDates_SecondRunIsNoOpAndRemoteHoldsEntryDates(IdempotenceScenario s)
+    {
+        var fake = new FakeBack4AppClient { PageSize = 7 };
+        for (var i = 0; i < s.Entries.Length; i++)
+        {
+            var e = s.Entries[i];
+            var key = SyncKey.For(s.Provider, e.CertificationId);
+            if (s.RemoteKinds[i] == 1)
+            {
+                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt,
+                    e.StartDate, e.ExpirationDate));
+            }
+            else if (s.RemoteKinds[i] == 2)
+            {
+                // Remote differs only in dates, so convergence must come from date sync.
+                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt,
+                    e.StartDate is null ? new DateOnly(2019, 1, 1) : null,
+                    e.ExpirationDate is null ? new DateOnly(2031, 1, 1) : e.ExpirationDate.Value.AddDays(1)));
+            }
+        }
+
+        var runner = new SyncRunner(fake);
+        var first = runner.RunAsync(s.Provider, s.Entries, false, CancellationToken.None).GetAwaiter().GetResult();
+        var afterFirst = Snapshot(fake);
+        var second = runner.RunAsync(s.Provider, s.Entries, false, CancellationToken.None).GetAwaiter().GetResult();
+        var afterSecond = Snapshot(fake);
+
+        var datesMatch = s.Entries.All(e =>
+        {
+            var r = afterFirst.Single(x => x.SyncKey == SyncKey.For(s.Provider, e.CertificationId));
+            return r.StartDate == e.StartDate && r.ExpirationDate == e.ExpirationDate;
+        });
+
+        return first.Failures.Count == 0
+            && datesMatch
             && second.Created == 0
             && second.Updated == 0
             && second.Unchanged == s.Entries.Length

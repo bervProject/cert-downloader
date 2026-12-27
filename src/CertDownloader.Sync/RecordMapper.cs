@@ -24,6 +24,14 @@ public static class RecordMapper
         {
             obj["shareLink"] = entry.ShareLink;
         }
+        if (entry.StartDate is { } start)
+        {
+            obj["startDate"] = ToParseDate(start);
+        }
+        if (entry.ExpirationDate is { } expiration)
+        {
+            obj["expirationDate"] = ToParseDate(expiration);
+        }
         return obj;
     }
 
@@ -36,6 +44,12 @@ public static class RecordMapper
             ? new JsonObject { ["__op"] = "Delete" }
             : JsonValue.Create(entry.ShareLink),
         ["downloadedAt"] = ToParseDate(entry.DownloadedAt),
+        ["startDate"] = entry.StartDate is { } start
+            ? ToParseDate(start)
+            : new JsonObject { ["__op"] = "Delete" },
+        ["expirationDate"] = entry.ExpirationDate is { } expiration
+            ? ToParseDate(expiration)
+            : new JsonObject { ["__op"] = "Delete" },
     };
 
     public static RemoteRecord FromJson(JsonObject obj)
@@ -48,7 +62,39 @@ public static class RecordMapper
             RelativePdfPath: GetString(obj, "relativePdfPath"),
             Sha256: GetString(obj, "sha256"),
             ShareLink: shareNode is JsonValue v && v.TryGetValue<string>(out var s) ? s : null,
-            DownloadedAt: ParseDate(obj["downloadedAt"]));
+            DownloadedAt: ParseDate(obj["downloadedAt"]),
+            StartDate: ReadDateOnly(obj["startDate"]),
+            ExpirationDate: ReadDateOnly(obj["expirationDate"]));
+    }
+
+    internal static JsonObject ToParseDate(DateOnly value) => new()
+    {
+        ["__type"] = "Date",
+        ["iso"] = value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "T00:00:00.000Z",
+    };
+
+    internal static DateOnly? ReadDateOnly(JsonNode? node)
+    {
+        try
+        {
+            string? iso = node switch
+            {
+                JsonObject o => o["iso"] is JsonValue iv && iv.TryGetValue<string>(out var i) ? i : null,
+                JsonValue v when v.TryGetValue<string>(out var s) => s,
+                _ => null,
+            };
+            if (iso is null
+                || !DateTimeOffset.TryParse(iso, CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed))
+            {
+                return null;
+            }
+            return DateOnly.FromDateTime(parsed.UtcDateTime);
+        }
+        catch (InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     private static JsonObject ToParseDate(DateTimeOffset value)

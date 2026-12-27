@@ -9,7 +9,9 @@ public sealed record RemoteRecord(
     string RelativePdfPath,
     string Sha256,
     string? ShareLink,
-    DateTimeOffset DownloadedAt);
+    DateTimeOffset DownloadedAt,
+    DateOnly? StartDate = null,
+    DateOnly? ExpirationDate = null);
 
 public abstract record SyncAction(string SyncKey);
 
@@ -83,7 +85,9 @@ public static class SyncPlanner
         && entry.RelativePdfPath == record.RelativePdfPath
         && entry.Sha256 == record.Sha256
         && NormalizeLink(entry.ShareLink) == NormalizeLink(record.ShareLink)
-        && TruncateToMilliseconds(entry.DownloadedAt) == TruncateToMilliseconds(record.DownloadedAt);
+        && TruncateToMilliseconds(entry.DownloadedAt) == TruncateToMilliseconds(record.DownloadedAt)
+        && entry.StartDate == record.StartDate
+        && entry.ExpirationDate == record.ExpirationDate;
 
     private static string? NormalizeLink(string? link) => link;
 

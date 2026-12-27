@@ -2,4 +2,6 @@ namespace CertDownloader.Core;
 
 public sealed record DownloadedEvidence(
     string PdfPath,
-    string? ShareLink);
+    string? ShareLink,
+    DateOnly? StartDate = null,
+    DateOnly? ExpirationDate = null);
