@@ -85,10 +85,10 @@ Build a .NET solution with a pure Core library, a Microsoft provider using Playw
 - [x] 7. Checkpoint - Full build
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Explore and verify against the real Microsoft page
+- [x] 8. Explore and verify against the real Microsoft page
   - [x] 8.1 Run `explore microsoft`, capture the real selectors with the user, and update `MicrosoftSelectors` and the fixtures
     - _Requirements: 3.1, 3.3, 3.4_
-  - [~] 8.2 Run `login microsoft` then `download microsoft` manually and confirm PDFs, shareable links, and the manifest
+  - [x] 8.2 Run `login microsoft` then `download microsoft` manually and confirm PDFs, shareable links, and the manifest
     - _Requirements: 1.2, 3.2, 5.1_
 
 - [x] 9. Write a README with setup, login, download, and how to add a new provider such as AWS
