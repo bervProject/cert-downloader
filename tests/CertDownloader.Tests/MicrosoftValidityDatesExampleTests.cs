@@ -19,13 +19,13 @@ public class MicrosoftValidityDatesExampleTests
 
     /// <summary>**Validates: Requirements 2.9**</summary>
     [Fact]
-    public void Selectors_DefaultToEmpty()
+    public void Selectors_DefaultToCredentialVerificationItems()
     {
         var selectors = new MicrosoftSelectors();
         Assert.Equal("startDate", MicrosoftSelectors.Names.StartDate);
         Assert.Equal("expirationDate", MicrosoftSelectors.Names.ExpirationDate);
-        Assert.Equal("", selectors.StartDate);
-        Assert.Equal("", selectors.ExpirationDate);
+        Assert.Equal("[data-test-id='credential-verification'] li:has-text('Earned on')", selectors.StartDate);
+        Assert.Equal("[data-test-id='credential-verification'] li:has-text('Expires on')", selectors.ExpirationDate);
     }
 
     /// <summary>**Validates: Requirements 2.8**</summary>

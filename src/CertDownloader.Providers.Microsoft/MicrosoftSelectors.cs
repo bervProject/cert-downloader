@@ -76,12 +76,12 @@ public sealed class MicrosoftSelectors
             [Names.ShareLinkField] = "",
             // OBSERVED: GetByRole(Button, Name = "Close") closes the share dialog.
             [Names.ShareClose] = "role=button[name=\"Close\"]",
-            // NOT OBSERVED: selector for the element on the detail page showing the start (issued) date.
-            // Empty means no date is read from the page. Fill via providers.microsoft.selectors.startDate.
-            [Names.StartDate] = "",
-            // NOT OBSERVED: selector for the element on the detail page showing the expiration date.
-            // Empty means no date is read from the page. Fill via providers.microsoft.selectors.expirationDate.
-            [Names.ExpirationDate] = "",
+            // OBSERVED markup (Indonesian page), English labels assumed: <li> inside the credential-verification list
+            // with "Earned on: June 9, 2024". Override via providers.microsoft.selectors.startDate.
+            [Names.StartDate] = "[data-test-id='credential-verification'] li:has-text('Earned on')",
+            // Same list; English label assumed: "Expires on: June 10, 2027 at 6:59 AM (UTC +07:00)".
+            // Override via providers.microsoft.selectors.expirationDate.
+            [Names.ExpirationDate] = "[data-test-id='credential-verification'] li:has-text('Expires on')",
         };
 
     private readonly Dictionary<string, string> _effective;

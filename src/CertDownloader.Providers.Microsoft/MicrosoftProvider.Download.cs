@@ -157,7 +157,7 @@ public sealed partial class MicrosoftProvider
             await using var session = await _browserFactory.OpenAsync(Name, headed: false, ct).ConfigureAwait(false);
             var page = await session.Context.NewPageAsync().ConfigureAwait(false);
 
-            await page.GotoAsync(cert.DetailUrl, new PageGotoOptions
+            await page.GotoAsync(MicrosoftListParser.ToEnglishUrl(cert.DetailUrl), new PageGotoOptions
             {
                 WaitUntil = WaitUntilState.DOMContentLoaded,
                 Timeout = timeoutMs,

@@ -121,6 +121,10 @@ public class MicrosoftListParserTests
     [InlineData("2023-03-05T23:30:00Z", 2023, 3, 5)]
     [InlineData("Earned on: March 5, 2023", 2023, 3, 5)]
     [InlineData("  Issued:   Dec 31, 2021 ", 2021, 12, 31)]
+    [InlineData("Earned on: June 9, 2024", 2024, 6, 9)]
+    [InlineData("Expires on: June 10, 2027 at 6:59 AM (UTC +07:00)", 2027, 6, 10)]
+    [InlineData("June 10, 2027 at 6:59 AM", 2027, 6, 10)]
+    [InlineData("June 10, 2027 (UTC +07:00)", 2027, 6, 10)]
     public void ParseDate_AcceptsCommonFormats(string text, int y, int m, int d)
     {
         Assert.Equal(new DateOnly(y, m, d), MicrosoftListParser.ParseDate(text));
@@ -135,6 +139,24 @@ public class MicrosoftListParserTests
     public void ParseDate_ReturnsNullForBlankOrUnrecognized(string? text)
     {
         Assert.Null(MicrosoftListParser.ParseDate(text));
+    }
+
+    [Theory]
+    [InlineData("https://learn.microsoft.com/id-id/credentials/certifications/azure-ai-engineer/?tab=x", "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?tab=x")]
+    [InlineData("https://learn.microsoft.com/en-us/credentials/certifications/az-104/", "https://learn.microsoft.com/en-us/credentials/certifications/az-104/")]
+    [InlineData("https://learn.microsoft.com/credentials/certifications/az-104/", "https://learn.microsoft.com/credentials/certifications/az-104/")]
+    public void ToEnglishUrl_RewritesLocaleSegment(string url, string expected)
+    {
+        Assert.Equal(expected, MicrosoftListParser.ToEnglishUrl(url));
+        Assert.Equal(MicrosoftListParser.DeriveId(url), MicrosoftListParser.DeriveId(expected));
+    }
+
+    [Fact]
+    public void ParseCard_EarnedDateFeedsStartDateFallback()
+    {
+        var cert = MicrosoftListParser.ParseCard(
+            new RawCertificationCard("/en-us/credentials/certifications/az-104/", "AZ", "Earned on: June 9, 2024"), PageUri);
+        Assert.Equal(new DateOnly(2024, 6, 9), MicrosoftProvider.ResolveStartDate(null, cert!.EarnedOn));
     }
 
     [Fact]

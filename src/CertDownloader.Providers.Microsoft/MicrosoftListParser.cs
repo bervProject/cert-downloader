@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 using CertDownloader.Core;
 
 namespace CertDownloader.Providers.Microsoft;
@@ -87,16 +88,36 @@ public static class MicrosoftListParser
         return segment is "credentials" or "me" or "certifications" ? null : segment.Length == 0 ? null : segment;
     }
 
+    /// <summary>
+    /// Rewrites a leading locale path segment (for example <c>/id-id/</c>) to <c>/en-us/</c> so the English page
+    /// is opened. URLs without a locale segment, and unparsable values, are returned unchanged.
+    /// </summary>
+    public static string ToEnglishUrl(string url)
+    {
+        ArgumentNullException.ThrowIfNull(url);
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return url;
+        var path = uri.AbsolutePath;
+        var rewritten = LocaleSegment.Replace(path, "/en-us", 1);
+        if (ReferenceEquals(rewritten, path) || rewritten == path) return url;
+        return new UriBuilder(uri) { Path = rewritten }.Uri.AbsoluteUri;
+    }
+    private static readonly Regex LocaleSegment =
+        new(@"^/[a-z]{2,3}(-[a-z0-9]{2,4})+(?=/)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     /// <summary>Parses an ISO or common English date; null if blank or unrecognized.</summary>
     public static DateOnly? ParseDate(string? text)
     {
         var value = NormalizeWhitespace(text);
         if (string.IsNullOrEmpty(value)) return null;
 
-        // Strip a leading label such as "Earned on" / "Issued:" if present.
+        // Drop a trailing time and zone such as " at 6:59 AM (UTC +07:00)", before the label is handled
+        // so the colons in the time are not mistaken for the label separator.
+        var paren = value.IndexOf('(');
+        if (paren >= 0) value = value[..paren].Trim();
+        var at = Regex.Match(value, @"\s+at\s", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (at.Success) value = value[..at.Index].Trim();
+        // Strip a leading label such as "Earned on:" / "Expires on:" / "Issued:" if present.
         var colon = value.IndexOf(':');
         if (colon >= 0 && colon < value.Length - 1 && !char.IsDigit(value[0])) value = value[(colon + 1)..].Trim();
-
         if (DateTimeOffset.TryParse(value, CultureInfo.InvariantCulture,
                 DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var iso)
             && value.Length >= 8 && char.IsDigit(value[0]) && value.Contains('-'))

@@ -53,6 +53,7 @@ public sealed class PlaywrightBrowserSessionFactory : IBrowserSessionFactory, IA
             {
                 Headless = headless,
                 AcceptDownloads = true,
+                Locale = "en-US",
                 Timeout = _config.NavigationTimeoutSeconds * 1000f,
             }).ConfigureAwait(false);
 
