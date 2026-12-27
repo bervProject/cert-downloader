@@ -169,6 +169,7 @@ public sealed partial class MicrosoftProvider
             var startFromPage = await ReadDateAsync(page, selectors.StartDate, timeoutMs).ConfigureAwait(false);
             var expirationDate = await ReadDateAsync(page, selectors.ExpirationDate, timeoutMs).ConfigureAwait(false);
             var startDate = ResolveStartDate(startFromPage, cert.EarnedOn);
+            var credentialId = await ReadCredentialIdAsync(page, selectors.CredentialId, timeoutMs).ConfigureAwait(false);
 
             ct.ThrowIfCancellationRequested();
 
@@ -201,12 +202,32 @@ public sealed partial class MicrosoftProvider
                 Console.Error.WriteLine($"Warning: no share link captured for '{cert.Id}'");
             }
 
-            return new DownloadedEvidence(targetPdfPath, shareLink, startDate, expirationDate);
+            return new DownloadedEvidence(targetPdfPath, shareLink, startDate, expirationDate, credentialId);
         }
         catch (TimeoutException ex)
         {
             throw new TransientProviderException(
                 $"Timed out downloading certification '{cert.Id}': {ex.Message}", ex);
+        }
+    }
+
+    /// <summary>
+    /// Reads the Credential ID from the first element matching <paramref name="selector"/>. Returns null for a
+    /// blank selector, no match within 3 seconds, or any Playwright error or timeout.
+    /// </summary>
+    internal static async Task<string?> ReadCredentialIdAsync(IPage page, string? selector, float timeoutMs)
+    {
+        if (string.IsNullOrWhiteSpace(selector)) return null;
+        try
+        {
+            var text = await page.Locator(selector).First
+                .TextContentAsync(new LocatorTextContentOptions { Timeout = Math.Min(timeoutMs, 3000f) })
+                .ConfigureAwait(false);
+            return MicrosoftListParser.ParseCredentialId(text);
+        }
+        catch (Exception ex) when (ex is PlaywrightException or TimeoutException)
+        {
+            return null;
         }
     }
 

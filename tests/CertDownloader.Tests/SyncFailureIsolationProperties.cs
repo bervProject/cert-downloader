@@ -45,7 +45,7 @@ public class SyncFailureIsolationProperties
             var key = SyncKey.For(s.Provider, e.CertificationId);
             if (s.AlreadySynced[i])
             {
-                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt));
+                fake.Seed(FakeBack4AppClient.Matching(key, e));
             }
             else
             {

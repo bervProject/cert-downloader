@@ -1,4 +1,4 @@
-using CertDownloader.Core;
+﻿using CertDownloader.Core;
 using CertDownloader.Sync;
 using FsCheck.Xunit;
 
@@ -17,50 +17,28 @@ public class SyncPlannerDatesClassificationProperties
         };
 
     // Feature: certification-validity-dates, Property 10: Planner classification accounts for both dates
-    // **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.6**
     [Property(MaxTest = 200)]
     public bool PlannerClassificationAccountsForBothDates(
-        byte entryStart, byte entryExpiration, byte remoteStart, byte remoteExpiration,
-        bool diffTitle, bool diffPath, bool diffSha, bool diffShare, bool diffDownloadedAt)
+        byte entryStart, byte entryExpiration, byte remoteStart, byte remoteExpiration, bool diffName, bool diffLink)
     {
         var entry = new ManifestEntry(
             "cert-1", "title", "p/a.pdf", "aa", "https://x/1", Baseline,
-            ToDate(entryStart), ToDate(entryExpiration));
+            ToDate(entryStart), ToDate(entryExpiration), "CRED1");
         var remote = new RemoteRecord(
             "obj1",
-            SyncKey.For("microsoft", entry.CertificationId),
-            diffTitle ? "other" : entry.Title,
-            diffPath ? "p/b.pdf" : entry.RelativePdfPath,
-            diffSha ? "bb" : entry.Sha256,
-            diffShare ? null : entry.ShareLink,
-            diffDownloadedAt ? Baseline.AddSeconds(1) : Baseline,
+            SyncKey.For("microsoft", entry),
+            diffName ? "other" : entry.Title,
+            diffLink ? null : entry.ShareLink,
             ToDate(remoteStart),
             ToDate(remoteExpiration));
 
-        var plan = SyncPlanner.Plan("microsoft", [entry], [remote]);
+        var action = Assert.Single(SyncPlanner.Plan("microsoft", [entry], [remote]).Actions);
 
-        var action = Assert.Single(plan.Actions);
-        var expectSame =
-            !diffTitle && !diffPath && !diffSha && !diffShare && !diffDownloadedAt
-            && entry.StartDate == remote.StartDate
-            && entry.ExpirationDate == remote.ExpirationDate;
-
+        var expectSame = !diffName && !diffLink
+            && (entry.StartDate is null || entry.StartDate == remote.AchievedDate)
+            && (entry.ExpirationDate is null || entry.ExpirationDate == remote.Expiration);
         return expectSame
             ? action is UnchangedAction
-            : action is UpdateAction u && u.ObjectId == "obj1" && u.Entry == entry;
-    }
-
-    // Both sides without dates and otherwise identical: unchanged (Requirement 5.6).
-    [Property(MaxTest = 100)]
-    public bool EntryAndRemoteWithoutDatesAreUnchanged(bool hasShare)
-    {
-        var link = hasShare ? "https://x/1" : null;
-        var entry = new ManifestEntry("cert-1", "t", "p/a.pdf", "aa", link, Baseline);
-        var remote = new RemoteRecord(
-            "obj1", SyncKey.For("microsoft", "cert-1"), "t", "p/a.pdf", "aa", link, Baseline);
-
-        var plan = SyncPlanner.Plan("microsoft", [entry], [remote]);
-
-        return plan.Actions.Single() is UnchangedAction;
+            : action is UpdateAction u && u.ObjectId == "obj1" && u.Entry == entry && u.Remote == remote;
     }
 }

@@ -128,24 +128,16 @@ dotnet run --project src/CertDownloader.Sync -- sync microsoft --dry-run
 ```
 
 ### Parse class fields
-
-Each manifest entry becomes one object of the class, identified by `syncKey` (`<provider>:<certificationId>`).
-
+Each manifest entry maps to one object of the class. An existing object is matched by `Source` and `SourceCertificationId`. `Source` is the provider mapped to a label (`microsoft` becomes `Azure`; other providers keep their name). For Microsoft, `SourceCertificationId` is the Credential ID shown on the certification page. When a manifest entry has none (downloaded before this field existed), `CertificationId` is used instead.
 | Field | Type | Source |
 |---|---|---|
-| `syncKey` | String | `<provider>:<certificationId>`. Unique per entry. |
-| `provider` | String | Provider name. |
-| `certificationId` | String | Manifest `CertificationId`. |
-| `title` | String | Certification title. |
-| `relativePdfPath` | String | PDF path relative to the provider output folder. |
-| `sha256` | String | SHA-256 of the PDF. |
-| `shareLink` | String | Share link. Omitted when the manifest has none, and deleted on update if it is removed. |
-| `downloadedAt` | Date | Download time (Parse Date, UTC). |
-| `startDate` | Date | Manifest `StartDate`, as 00:00:00.000 UTC of that date. Omitted when the manifest has none, and deleted on update if it is removed. |
-| `expirationDate` | Date | Manifest `ExpirationDate`, as 00:00:00.000 UTC of that date. Omitted when the manifest has none, and deleted on update if it is removed. |
-
-If the Back4App schema is locked (class-level permission to add fields is off), the fields are not created automatically. Add two columns of type Date, named `startDate` and `expirationDate`, to the class before syncing. A record is updated when either date differs from the manifest, so the first sync after adding dates updates only entries that have dates.
-
+| `Source` | String | Provider mapped to a source label (`microsoft` is `Azure`). Records are queried by this field. |
+| `SourceCertificationId` | String | Manifest `SourceCertificationId` (Microsoft Credential ID). |
+| `Name` | String | Certification title. |
+| `Link` | String | Manifest share link. |
+| `AchievedDate` | Date | Manifest `StartDate`, written as 00:00:00.000 UTC of that date. |
+| `Expiration` | Date | Manifest `ExpirationDate`, written as 00:00:00.000 UTC of that date. |
+A record is updated when `Name` differs, or when the manifest has a link or date that differs from the stored one. Dates are compared by UTC calendar date, so a stored time of day does not cause an update, and an unchanged date is not rewritten. A value missing from the manifest never clears the stored value. Sync writes no other fields.
 ### Sync exit codes
 
 | Code | Meaning |

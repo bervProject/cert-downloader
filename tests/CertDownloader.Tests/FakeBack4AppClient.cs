@@ -37,7 +37,7 @@ public sealed class FakeBack4AppClient : IBack4AppClient
 
     public Task<IReadOnlyList<RemoteRecord>> GetByProviderAsync(string provider, CancellationToken ct)
     {
-        var prefix = provider + ":";
+        var prefix = SourceMap.For(provider) + ":";
         var matching = _store.Values
             .Where(r => r.SyncKey.StartsWith(prefix, StringComparison.Ordinal))
             .OrderBy(r => r.ObjectId, StringComparer.Ordinal)
@@ -80,7 +80,8 @@ public sealed class FakeBack4AppClient : IBack4AppClient
             {
                 case CreateAction c:
                     var id = NewId();
-                    _store[id] = ToRecord(id, c.SyncKey, c.Entry);
+                    _store[id] = new RemoteRecord(id, c.SyncKey, c.Entry.Title, c.Entry.ShareLink,
+                        c.Entry.StartDate, c.Entry.ExpirationDate);
                     break;
                 case UpdateAction u:
                     if (!_store.ContainsKey(u.ObjectId))
@@ -88,7 +89,7 @@ public sealed class FakeBack4AppClient : IBack4AppClient
                         results.Add(new WriteResult(write.SyncKey, false, $"Object not found: {u.ObjectId}"));
                         continue;
                     }
-                    _store[u.ObjectId] = ToRecord(u.ObjectId, _store[u.ObjectId].SyncKey, u.Entry);
+                    _store[u.ObjectId] = ApplyUpdate(_store[u.ObjectId], u.Entry);
                     break;
                 default:
                     results.Add(new WriteResult(write.SyncKey, false, $"Unsupported action: {write.GetType().Name}"));
@@ -103,12 +104,16 @@ public sealed class FakeBack4AppClient : IBack4AppClient
 
     private string NewId() => $"obj{_nextId++:D6}";
 
-    // Mirrors RecordMapper: downloadedAt is stored truncated to milliseconds.
-    private static RemoteRecord ToRecord(string objectId, string syncKey, CertDownloader.Core.ManifestEntry e)
+    // Mirrors RecordMapper.ToUpdatePayload: Name is always set; a missing manifest value keeps the stored one.
+    private static RemoteRecord ApplyUpdate(RemoteRecord r, CertDownloader.Core.ManifestEntry e) => r with
     {
-        var utc = e.DownloadedAt.UtcDateTime;
-        utc = new DateTime(utc.Ticks - utc.Ticks % TimeSpan.TicksPerMillisecond, DateTimeKind.Utc);
-        return new RemoteRecord(objectId, syncKey, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink,
-            new DateTimeOffset(utc), e.StartDate, e.ExpirationDate);
-    }
+        Name = e.Title,
+        Link = e.ShareLink ?? r.Link,
+        AchievedDate = e.StartDate ?? r.AchievedDate,
+        Expiration = e.ExpirationDate ?? r.Expiration,
+    };
+
+    /// <summary>A remote record holding exactly the entry's values.</summary>
+    public static RemoteRecord Matching(string syncKey, CertDownloader.Core.ManifestEntry e, string objectId = "") =>
+        new(objectId, syncKey, e.Title, e.ShareLink, e.StartDate, e.ExpirationDate);
 }

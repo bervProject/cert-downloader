@@ -101,6 +101,18 @@ public static class MicrosoftListParser
         if (ReferenceEquals(rewritten, path) || rewritten == path) return url;
         return new UriBuilder(uri) { Path = rewritten }.Uri.AbsoluteUri;
     }
+    /// <summary>
+    /// Extracts the value from text such as "Credential ID: 364BFDD4DCD6C4D4". The label is optional.
+    /// Null when the text is blank or has no value after the label.
+    /// </summary>
+    public static string? ParseCredentialId(string? text)
+    {
+        var value = NormalizeWhitespace(text);
+        if (string.IsNullOrEmpty(value)) return null;
+        var colon = value.IndexOf(':');
+        if (colon >= 0) value = value[(colon + 1)..].Trim();
+        return value.Length == 0 ? null : value;
+    }
     private static readonly Regex LocaleSegment =
         new(@"^/[a-z]{2,3}(-[a-z0-9]{2,4})+(?=/)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     /// <summary>Parses an ISO or common English date; null if blank or unrecognized.</summary>

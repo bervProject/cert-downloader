@@ -8,7 +8,8 @@ public sealed record ManifestEntry(
     string? ShareLink,
     DateTimeOffset DownloadedAt,
     DateOnly? StartDate = null,
-    DateOnly? ExpirationDate = null);
+    DateOnly? ExpirationDate = null,
+    string? SourceCertificationId = null);
 
 public sealed record Manifest(
     string Provider,

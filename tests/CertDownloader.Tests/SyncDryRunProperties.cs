@@ -49,11 +49,11 @@ public class SyncDryRunProperties
                     expectedCreate++;
                     break;
                 case 1:
-                    fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt));
+                    fake.Seed(FakeBack4AppClient.Matching(key, e));
                     expectedUnchanged++;
                     break;
                 default:
-                    fake.Seed(new RemoteRecord("", key, e.Title + "!", e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt));
+                    fake.Seed(FakeBack4AppClient.Matching(key, e) with { Name = e.Title + "!" });
                     expectedUpdate++;
                     break;
             }

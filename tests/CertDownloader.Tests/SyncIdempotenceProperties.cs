@@ -58,20 +58,19 @@ public class SyncIdempotenceProperties
             var key = SyncKey.For(s.Provider, e.CertificationId);
             if (s.RemoteKinds[i] == 1)
             {
-                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt,
-                    e.StartDate, e.ExpirationDate));
+                fake.Seed(FakeBack4AppClient.Matching(key, e));
             }
             else if (s.RemoteKinds[i] == 2)
             {
-                fake.Seed(new RemoteRecord("", key, e.Title + "!", e.RelativePdfPath, e.Sha256 + "!",
-                    e.ShareLink is null ? "https://other" : null, e.DownloadedAt.AddSeconds(1),
+                fake.Seed(new RemoteRecord("", key, e.Title + "!",
+                    e.ShareLink is null ? "https://other" : null,
                     e.StartDate is null ? new DateOnly(2019, 1, 1) : null,
                     e.ExpirationDate?.AddDays(1)));
             }
         }
         for (var o = 0; o < s.OrphanCount; o++)
         {
-            fake.Seed(new RemoteRecord("", SyncKey.For(s.Provider, $"orphan-{o}"), "o", "o.pdf", "00", null, Baseline()));
+            fake.Seed(new RemoteRecord("", SyncKey.For(s.Provider, $"orphan-{o}"), "o", null));
         }
 
         var runner = new SyncRunner(fake);
@@ -100,13 +99,12 @@ public class SyncIdempotenceProperties
             var key = SyncKey.For(s.Provider, e.CertificationId);
             if (s.RemoteKinds[i] == 1)
             {
-                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt,
-                    e.StartDate, e.ExpirationDate));
+                fake.Seed(FakeBack4AppClient.Matching(key, e));
             }
             else if (s.RemoteKinds[i] == 2)
             {
                 // Remote differs only in dates, so convergence must come from date sync.
-                fake.Seed(new RemoteRecord("", key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt,
+                fake.Seed(new RemoteRecord("", key, e.Title, e.ShareLink,
                     e.StartDate is null ? new DateOnly(2019, 1, 1) : null,
                     e.ExpirationDate is null ? new DateOnly(2031, 1, 1) : e.ExpirationDate.Value.AddDays(1)));
             }
@@ -121,7 +119,9 @@ public class SyncIdempotenceProperties
         var datesMatch = s.Entries.All(e =>
         {
             var r = afterFirst.Single(x => x.SyncKey == SyncKey.For(s.Provider, e.CertificationId));
-            return r.StartDate == e.StartDate && r.ExpirationDate == e.ExpirationDate;
+            // A missing manifest date leaves the stored date alone.
+            return (e.StartDate is null || r.AchievedDate == e.StartDate)
+                && (e.ExpirationDate is null || r.Expiration == e.ExpirationDate);
         });
 
         return first.Failures.Count == 0
@@ -133,7 +133,6 @@ public class SyncIdempotenceProperties
             && afterFirst.SequenceEqual(afterSecond);
     }
 
-    private static DateTimeOffset Baseline() => new(2024, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
     private static List<RemoteRecord> Snapshot(FakeBack4AppClient fake) =>
         fake.Records.OrderBy(r => r.ObjectId, StringComparer.Ordinal).ToList();

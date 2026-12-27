@@ -36,6 +36,7 @@ public sealed class MicrosoftSelectors
         public const string ShareClose = "shareClose";
         public const string StartDate = "startDate";
         public const string ExpirationDate = "expirationDate";
+        public const string CredentialId = "credentialId";
     }
 
     private static readonly IReadOnlyDictionary<string, string> Defaults =
@@ -82,6 +83,10 @@ public sealed class MicrosoftSelectors
             // Same list; English label assumed: "Expires on: June 10, 2027 at 6:59 AM (UTC +07:00)".
             // Override via providers.microsoft.selectors.expirationDate.
             [Names.ExpirationDate] = "[data-test-id='credential-verification'] li:has-text('Expires on')",
+            // OBSERVED markup: <li> in the credential-verification list, "Credential ID: 364BFDD4DCD6C4D4".
+            // This is the id Microsoft shows for the credential, not the slug in the detail URL.
+            // Override via providers.microsoft.selectors.credentialId.
+            [Names.CredentialId] = "[data-test-id='credential-verification'] li:has-text('Credential ID')",
         };
 
     private readonly Dictionary<string, string> _effective;
@@ -114,6 +119,7 @@ public sealed class MicrosoftSelectors
     public string ShareClose => Get(Names.ShareClose);
     public string StartDate => Get(Names.StartDate);
     public string ExpirationDate => Get(Names.ExpirationDate);
+    public string CredentialId => Get(Names.CredentialId);
 
     /// <summary>The pagination button selector for a 1-based page number.</summary>
     public string PageButton(int pageNumber) =>

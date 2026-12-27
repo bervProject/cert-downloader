@@ -190,7 +190,8 @@ public sealed class DownloadOrchestrator
                 evidence.ShareLink,
                 DateTimeOffset.UtcNow,
                 StartDate: evidence.StartDate ?? cert.EarnedOn,
-                ExpirationDate: evidence.ExpirationDate);
+                ExpirationDate: evidence.ExpirationDate,
+                SourceCertificationId: evidence.SourceCertificationId);
         }
         catch
         {

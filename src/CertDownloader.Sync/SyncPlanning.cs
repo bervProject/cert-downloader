@@ -1,23 +1,26 @@
-using CertDownloader.Core;
+﻿using CertDownloader.Core;
 
 namespace CertDownloader.Sync;
 
+/// <summary>
+/// A record in the Back4App class. <see cref="SyncKey"/> is "&lt;Source&gt;:&lt;SourceCertificationId&gt;",
+/// computed from the record's fields (it is not stored).
+/// </summary>
 public sealed record RemoteRecord(
     string ObjectId,
     string SyncKey,
-    string Title,
-    string RelativePdfPath,
-    string Sha256,
-    string? ShareLink,
-    DateTimeOffset DownloadedAt,
-    DateOnly? StartDate = null,
-    DateOnly? ExpirationDate = null);
+    string? Name,
+    string? Link,
+    DateOnly? AchievedDate = null,
+    DateOnly? Expiration = null);
 
 public abstract record SyncAction(string SyncKey);
 
 public sealed record CreateAction(string SyncKey, ManifestEntry Entry) : SyncAction(SyncKey);
 
-public sealed record UpdateAction(string SyncKey, string ObjectId, ManifestEntry Entry) : SyncAction(SyncKey);
+/// <summary>Update of an existing record. <paramref name="Remote"/> is the record as fetched, when known.</summary>
+public sealed record UpdateAction(string SyncKey, string ObjectId, ManifestEntry Entry, RemoteRecord? Remote = null)
+    : SyncAction(SyncKey);
 
 public sealed record UnchangedAction(string SyncKey) : SyncAction(SyncKey);
 
@@ -36,6 +39,11 @@ public sealed class DuplicateSyncKeyException : Exception
 
 public static class SyncPlanner
 {
+    /// <summary>
+    /// Matches each entry to a remote record by Source and SourceCertificationId. A missing manifest value
+    /// (share link, start date, expiration date) never counts as a difference, because the update leaves the
+    /// stored value alone.
+    /// </summary>
     public static SyncPlan Plan(
         string provider,
         IReadOnlyList<ManifestEntry> entries,
@@ -45,11 +53,12 @@ public static class SyncPlanner
         var keyed = new List<(string Key, ManifestEntry Entry)>(entries.Count);
         foreach (var entry in entries)
         {
-            var key = SyncKey.For(provider, entry.CertificationId);
+            var key = SyncKey.For(provider, entry);
             if (!seen.Add(key))
             {
                 throw new DuplicateSyncKeyException(key);
             }
+
             keyed.Add((key, entry));
         }
 
@@ -73,7 +82,7 @@ public static class SyncPlanner
             }
             else
             {
-                actions.Add(new UpdateAction(key, record.ObjectId, entry));
+                actions.Add(new UpdateAction(key, record.ObjectId, entry, record));
             }
         }
 
@@ -81,19 +90,8 @@ public static class SyncPlanner
     }
 
     private static bool IsSame(ManifestEntry entry, RemoteRecord record) =>
-        entry.Title == record.Title
-        && entry.RelativePdfPath == record.RelativePdfPath
-        && entry.Sha256 == record.Sha256
-        && NormalizeLink(entry.ShareLink) == NormalizeLink(record.ShareLink)
-        && TruncateToMilliseconds(entry.DownloadedAt) == TruncateToMilliseconds(record.DownloadedAt)
-        && entry.StartDate == record.StartDate
-        && entry.ExpirationDate == record.ExpirationDate;
-
-    private static string? NormalizeLink(string? link) => link;
-
-    internal static DateTimeOffset TruncateToMilliseconds(DateTimeOffset value)
-    {
-        var utc = value.UtcDateTime;
-        return new DateTimeOffset(utc.Ticks - utc.Ticks % TimeSpan.TicksPerMillisecond, TimeSpan.Zero);
-    }
+        entry.Title == record.Name
+        && (entry.ShareLink is null || entry.ShareLink == record.Link)
+        && (entry.StartDate is null || entry.StartDate == record.AchievedDate)
+        && (entry.ExpirationDate is null || entry.ExpirationDate == record.Expiration);
 }

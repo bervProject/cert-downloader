@@ -1,4 +1,4 @@
-using CertDownloader.Core;
+﻿using CertDownloader.Core;
 using CertDownloader.Sync;
 using FsCheck;
 using FsCheck.Fluent;
@@ -6,7 +6,7 @@ using FsCheck.Xunit;
 
 namespace CertDownloader.Tests;
 
-public enum RemoteShape { Absent, Identical, SubMillisecondDrift, DiffTitle, DiffPath, DiffSha, DiffShare, DiffDate, DiffAll }
+public enum RemoteShape { Absent, Identical, DiffName, DiffLink, DiffAchievedDate, DiffExpiration, DiffAll }
 
 public sealed record PlannerScenario(
     string Provider,
@@ -19,14 +19,13 @@ public static class SyncPlannerGenerators
 {
     private static readonly DateTimeOffset Baseline = new(2024, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
-    private static Gen<ManifestEntry> EntryGen(int index) =>
+    // Entries always carry a link and both dates, so every Diff shape is a real difference.
+    private static Gen<ManifestEntry> EntryGen() =>
         Gen.Elements("t1", "t2", "AZ-900").SelectMany(title =>
-        Gen.Elements("p/a.pdf", "p/b.pdf").SelectMany(path =>
-        Gen.Elements("aa", "bb").SelectMany(sha =>
-        Gen.Elements<string?>(null, "https://x/1", "https://x/2").SelectMany(link =>
-        Gen.Choose(0, 5000).Select(ms =>
-            new ManifestEntry($"cert-{index}", title, path, sha, link,
-                Baseline.AddMilliseconds(ms).AddTicks(ms % 7)))))));
+        Gen.Elements("https://x/1", "https://x/2").SelectMany(link =>
+        Gen.Choose(0, 3000).Select(d =>
+            new ManifestEntry("id", title, "p/a.pdf", "aa", link, Baseline,
+                new DateOnly(2020, 1, 1).AddDays(d), new DateOnly(2030, 1, 1).AddDays(d)))));
 
     public static Arbitrary<PlannerScenario> ScenarioArb() =>
         Gen.Choose(0, 8).SelectMany(n =>
@@ -34,30 +33,24 @@ public static class SyncPlannerGenerators
         Gen.Choose(0, 3).SelectMany(orphans =>
         Gen.Elements(true, false).SelectMany(reverse =>
         Gen.Elements(Enum.GetValues<RemoteShape>()).ArrayOf(n).SelectMany(shapes =>
-        EntryGen(0).ArrayOf(n).Select(arr =>
+        EntryGen().ArrayOf(n).Select(arr =>
             new PlannerScenario(provider,
-                arr.Select((e, i) => e with { CertificationId = $"cert-{i}" }).ToArray(),
+                arr.Select((e, i) => e with { CertificationId = $"cert-{i}", SourceCertificationId = $"CRED{i:X4}" }).ToArray(),
                 shapes, orphans, reverse)))))))
         .ToArbitrary();
+
     public static RemoteRecord? BuildRemote(string provider, ManifestEntry e, RemoteShape shape, int i)
     {
-        var key = SyncKey.For(provider, e.CertificationId);
-        var id = $"obj{i}";
+        var same = FakeBack4AppClient.Matching(SyncKey.For(provider, e), e, $"obj{i}");
         return shape switch
         {
             RemoteShape.Absent => null,
-            RemoteShape.Identical => new(id, key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt),
-            RemoteShape.SubMillisecondDrift => new(id, key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink,
-                e.DownloadedAt.UtcDateTime.AddTicks(-(e.DownloadedAt.UtcDateTime.Ticks % TimeSpan.TicksPerMillisecond))),
-            RemoteShape.DiffTitle => new(id, key, e.Title + "!", e.RelativePdfPath, e.Sha256, e.ShareLink, e.DownloadedAt),
-            RemoteShape.DiffPath => new(id, key, e.Title, e.RelativePdfPath + "!", e.Sha256, e.ShareLink, e.DownloadedAt),
-            RemoteShape.DiffSha => new(id, key, e.Title, e.RelativePdfPath, e.Sha256 + "!", e.ShareLink, e.DownloadedAt),
-            RemoteShape.DiffShare => new(id, key, e.Title, e.RelativePdfPath, e.Sha256,
-                e.ShareLink is null ? "https://other" : null, e.DownloadedAt),
-            RemoteShape.DiffDate => new(id, key, e.Title, e.RelativePdfPath, e.Sha256, e.ShareLink,
-                e.DownloadedAt.AddMilliseconds(1)),
-            _ => new(id, key, e.Title + "!", e.RelativePdfPath + "!", e.Sha256 + "!", e.ShareLink + "!",
-                e.DownloadedAt.AddSeconds(1)),
+            RemoteShape.Identical => same,
+            RemoteShape.DiffName => same with { Name = e.Title + "!" },
+            RemoteShape.DiffLink => same with { Link = e.ShareLink + "!" },
+            RemoteShape.DiffAchievedDate => same with { AchievedDate = e.StartDate!.Value.AddDays(1) },
+            RemoteShape.DiffExpiration => same with { Expiration = null },
+            _ => same with { Name = null, Link = null, AchievedDate = null, Expiration = null },
         };
     }
 }
@@ -65,7 +58,6 @@ public static class SyncPlannerGenerators
 public class SyncPlannerClassificationProperties
 {
     // Feature: back4app-manifest-sync, Property 1: Plan classifies every entry correctly
-    // **Validates: Requirements 3.2, 3.3, 3.4, 3.5, 3.6, 3.8, 6.2**
     [Property(MaxTest = 200, Arbitrary = new[] { typeof(SyncPlannerGenerators) })]
     public bool Plan_ClassifiesEveryEntryCorrectly(PlannerScenario s)
     {
@@ -75,33 +67,45 @@ public class SyncPlannerClassificationProperties
             var r = SyncPlannerGenerators.BuildRemote(s.Provider, s.Entries[i], s.Shapes[i], i);
             if (r is not null) remote.Add(r);
         }
+
         for (var o = 0; o < s.OrphanCount; o++)
         {
-            remote.Add(new RemoteRecord($"orphan{o}", SyncKey.For(s.Provider, $"orphan-{o}"),
-                "t", "p", "h", null, DateTimeOffset.UnixEpoch));
+            remote.Add(new RemoteRecord($"orphan{o}", SyncKey.For(s.Provider, $"orphan-{o}"), "t", null));
         }
+
         if (s.Reverse) remote.Reverse();
 
         var plan = SyncPlanner.Plan(s.Provider, s.Entries, remote);
-
         if (plan.Actions.Count != s.Entries.Length) return false;
 
         for (var i = 0; i < s.Entries.Length; i++)
         {
-            var key = SyncKey.For(s.Provider, s.Entries[i].CertificationId);
+            var key = SyncKey.For(s.Provider, s.Entries[i]);
             var action = plan.Actions.Single(a => a.SyncKey == key);
             var ok = s.Shapes[i] switch
             {
                 RemoteShape.Absent => action is CreateAction c && c.Entry == s.Entries[i],
-                RemoteShape.Identical or RemoteShape.SubMillisecondDrift => action is UnchangedAction,
+                RemoteShape.Identical => action is UnchangedAction,
                 _ => action is UpdateAction u && u.ObjectId == $"obj{i}" && u.Entry == s.Entries[i],
             };
             if (!ok) return false;
         }
 
-        // No actions for orphans, and no duplicate Create keys.
         var createKeys = plan.Actions.OfType<CreateAction>().Select(a => a.SyncKey).ToList();
         return plan.Actions.All(a => !a.SyncKey.Contains("orphan-"))
             && createKeys.Count == createKeys.Distinct().Count();
+    }
+
+    // A manifest without link or dates never forces an update; the stored values are kept.
+    [Property(MaxTest = 100)]
+    public bool MissingManifestValuesAreNotDifferences(bool remoteHasLink, bool remoteHasDates)
+    {
+        var entry = new ManifestEntry("cert-1", "t", "p.pdf", "aa", null, DateTimeOffset.UnixEpoch,
+            SourceCertificationId: "ABC");
+        var remote = new RemoteRecord("obj1", "Azure:ABC", "t",
+            remoteHasLink ? "https://x/1" : null,
+            remoteHasDates ? new DateOnly(2022, 8, 20) : null,
+            remoteHasDates ? new DateOnly(2025, 8, 20) : null);
+        return SyncPlanner.Plan("microsoft", [entry], [remote]).Actions.Single() is UnchangedAction;
     }
 }

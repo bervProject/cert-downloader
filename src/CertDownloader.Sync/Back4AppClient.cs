@@ -50,7 +50,7 @@ public sealed class Back4AppClient : IBack4AppClient
 
     public async Task<IReadOnlyList<RemoteRecord>> GetByProviderAsync(string provider, CancellationToken ct)
     {
-        var where = new JsonObject { ["provider"] = provider }.ToJsonString();
+        var where = new JsonObject { ["Source"] = SourceMap.For(provider) }.ToJsonString();
         var results = new List<RemoteRecord>();
         var skip = 0;
 
@@ -94,13 +94,13 @@ public sealed class Back4AppClient : IBack4AppClient
                 {
                     ["method"] = "POST",
                     ["path"] = ClassPath,
-                    ["body"] = RecordMapper.ToCreatePayload(ProviderOf(c.SyncKey), c.Entry),
+                    ["body"] = RecordMapper.ToCreatePayload(SourceOf(c.SyncKey), c.Entry),
                 },
                 UpdateAction u => new JsonObject
                 {
                     ["method"] = "PUT",
                     ["path"] = $"{ClassPath}/{Uri.EscapeDataString(u.ObjectId)}",
-                    ["body"] = RecordMapper.ToUpdatePayload(u.Entry),
+                    ["body"] = RecordMapper.ToUpdatePayload(u.Entry, u.Remote),
                 },
                 _ => throw new ArgumentException($"Unsupported write action: {write.GetType().Name}", nameof(writes)),
             });
@@ -225,8 +225,8 @@ public sealed class Back4AppClient : IBack4AppClient
         return text;
     }
 
-    // SyncKey is "<provider>:<certificationId>"; the provider name is everything before the first colon.
-    private static string ProviderOf(string syncKey)
+    // SyncKey is "<Source>:<SourceCertificationId>"; the source is everything before the first colon.
+    private static string SourceOf(string syncKey)
     {
         var index = syncKey.IndexOf(':');
         return index < 0 ? syncKey : syncKey[..index];
