@@ -1,0 +1,584 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for settings validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1798292204276
+    },
+    "3.4 Write property test for mapping round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1798292207715
+    },
+    "3.2 Write property test for plan classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1798292208521
+    },
+    "3.7 Write property test for batching": {
+      "status": "passed",
+      "lastRunTimestamp": 1798292298281
+    },
+    "5.3 Write property test for paged fetch using a fake `HttpMessageHandler`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798293464143
+    },
+    "6.7 Write property test that secrets never appear in output": {
+      "status": "passed",
+      "lastRunTimestamp": 1798294018884
+    },
+    "6.5 Write property test for idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1798295940331
+    },
+    "6.6 Write property test for failure isolation": {
+      "status": "passed",
+      "lastRunTimestamp": 1798296205769
+    },
+    "6.4 Write property test for dry run": {
+      "status": "passed",
+      "lastRunTimestamp": 1798296214380
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `src/CertDownloader.Sync/CertDownloader.Sync.csproj` (Exe, net11.0, ImplicitUsings, Nullable, `System.CommandLine`), referencing only `CertDownloader.Core`": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291574658
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291757224
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291825741
+      }
+    ],
+    "1.2 Add the project to `CertDownloader.sln` and add a project reference from `tests/CertDownloader.Tests`": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291575362
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291834739
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291890329
+      }
+    ],
+    "2.1 Implement `Back4AppSettings.FromEnvironment(Func<string, string?>)`, `SyncConfigurationException`, and `SyncKey.For`": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291575552
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291897640
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291978325
+      }
+    ],
+    "2.2 Write property test for settings validation": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291576644
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291987716
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292230457
+      }
+    ],
+    "2.3 Write example tests for environment defaults and overrides": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291578800
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291988247
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292230813
+      }
+    ],
+    "3.1 Implement `RemoteRecord`, `SyncAction` records, `SyncPlan`, and `SyncPlanner.Plan` including duplicate-key detection (`DuplicateSyncKeyException`) and millisecond-truncated date comparison": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291579361
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291901216
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291980063
+      }
+    ],
+    "3.2 Write property test for plan classification": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291579566
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291990426
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292232284
+      }
+    ],
+    "3.3 Implement `RecordMapper` (`ToCreatePayload`, `ToUpdatePayload`, `FromJson`) with Parse Date encoding and `{\"__op\":\"Delete\"}` for null share link": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291582898
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291904890
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291980455
+      }
+    ],
+    "3.4 Write property test for mapping round trip": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291595074
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291991896
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292234415
+      }
+    ],
+    "3.5 Write edge-case tests for null share link on create (field omitted) and update (Delete op)": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291598722
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291993013
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292235164
+      }
+    ],
+    "3.6 Implement `Batcher.Chunk` with a default size of 50": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291599360
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291905337
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291981074
+      }
+    ],
+    "3.7 Write property test for batching": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291599504
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292236723
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292313960
+      }
+    ],
+    "4. Checkpoint": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291614808
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292322083
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292404495
+      }
+    ],
+    "5.1 Define `IBack4AppClient` and `WriteResult`; implement `Back4AppClient` with `GetByProviderAsync` (paged query, limit 1000) and `WriteBatchAsync` (`/batch`, per-operation result mapping by index)": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291615130
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292415621
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292478937
+      }
+    ],
+    "5.2 Add the retry helper (429, 500, 502, 503, 504, `HttpRequestException`; 3 attempts; injectable delay) and `BackendAuthenticationException` for 401 and 403; scrub secrets from error messages": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291615292
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292490104
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292584676
+      }
+    ],
+    "5.3 Write property test for paged fetch using a fake `HttpMessageHandler`": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291624328
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292596137
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293527978
+      }
+    ],
+    "5.4 Write example tests for headers on every request, update request path using `objectId`, retry counts for transient statuses, and no retry for 401/403": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291626853
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292600050
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293581322
+      }
+    ],
+    "6.1 Implement `SyncRunner.RunAsync` (fetch, plan, dry-run short-circuit, chunked writes, per-entry failure collection, cancellation) and `SyncReport`": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291627046
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292601077
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293634689
+      }
+    ],
+    "6.2 Implement `SyncReporter` for summary, dry-run counts and failure listing, with no secret values": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291627211
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293674917
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293789059
+      }
+    ],
+    "6.3 Create `FakeBack4AppClient` in the test project (in-memory store, paging, injectable per-key failures, write counter)": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291627724
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292491621
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292581861
+      }
+    ],
+    "6.4 Write property test for dry run": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291632053
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293821139
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296284793
+      }
+    ],
+    "6.5 Write property test for idempotence": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291632645
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293822351
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296292143
+      }
+    ],
+    "6.6 Write property test for failure isolation": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291633311
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293846868
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296298872
+      }
+    ],
+    "6.7 Write property test that secrets never appear in output": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291652688
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293864744
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296300922
+      }
+    ],
+    "6.8 Write example tests for the summary text and cancellation behavior": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291656106
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296372660
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296467663
+      }
+    ],
+    "7.1 Implement `Program.cs` with `sync <provider> [--output <dir>] [--dry-run]`": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291656554
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293895556
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296303555
+      }
+    ],
+    "7.2 Write example and edge-case tests for manifest path resolution, `--output` override, missing file, invalid JSON, empty manifest, duplicate keys and exit codes": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291657504
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296480739
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296577178
+      }
+    ],
+    "8.1 Update `README.md` with the `sync` command, environment variables, Parse class fields, dry-run option and exit codes": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291659865
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296482048
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296579315
+      }
+    ],
+    "9. Final checkpoint": [
+      {
+        "executionId": "60da30d3-f787-484d-ba2f-f724bb9e7303",
+        "chatSessionId": "sess_086a8465-b07c-43f6-bb80-11a122b5d1f7",
+        "timestamp": 1798291663142
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296588243
+      },
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296690378
+      }
+    ],
+    "1. Create the project and wire it into the solution": [
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798291890957
+      }
+    ],
+    "2. Implement settings and sync key": [
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292231414
+      }
+    ],
+    "3. Implement planner, mapper and batcher": [
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798292314253
+      }
+    ],
+    "5. Implement the Back4App HTTP client": [
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798293598349
+      }
+    ],
+    "6. Implement the runner and reporter": [
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296473761
+      }
+    ],
+    "7. Implement the `sync` command": [
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296577506
+      }
+    ],
+    "8. Document the feature": [
+      {
+        "executionId": "4b186b3c-d4a8-4cde-ac66-b18c9190f281",
+        "chatSessionId": "sess_0832339e-8883-4cc9-99b7-9aa0ee08ae4f",
+        "timestamp": 1798296581544
+      }
+    ]
+  }
+}

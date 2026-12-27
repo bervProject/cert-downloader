@@ -94,6 +94,61 @@ Use `--no-progress` to write no progress output at all. Results, standard output
 | 2 | Login required. Run `login <provider>`. |
 | 3 | Configuration error or unknown provider |
 
+## Syncing the manifest to Back4App
+
+`CertDownloader.Sync` is a separate console project. It reads `manifest.json` and copies the entries to a Back4App (Parse Server) database through the Parse REST API. Only metadata is synced. PDF files are not uploaded.
+
+```powershell
+dotnet run --project src/CertDownloader.Sync -- sync <provider> [--output <dir>] [--dry-run]
+```
+
+- `<provider>`: the provider name, for example `microsoft`. The manifest is read from `<output>/<provider>/manifest.json`.
+- `--output`: overrides `outputDirectory` from `certdownloader.json`.
+- `--dry-run`: computes the plan and prints the number of entries to create, update and leave unchanged. Nothing is written to Back4App.
+
+The sync is idempotent. A second run with the same manifest creates and updates nothing. Records in Back4App that have no matching manifest entry are left untouched. Failed requests (HTTP 429, 500, 502, 503, 504, or a network error) are retried up to 3 attempts in total with exponential backoff. Writes are sent in batches of at most 50.
+
+### Environment variables
+
+Credentials are read from the environment, never from a file. The application id and REST API key are not printed.
+
+| Variable | Meaning |
+|---|---|
+| `BACK4APP_APP_ID` | Back4App application id. Required. |
+| `BACK4APP_REST_API_KEY` | Back4App REST API key. Required. |
+| `BACK4APP_SERVER_URL` | Parse server URL. Must be an absolute HTTPS URL. Default `https://parseapi.back4app.com`. |
+| `BACK4APP_CLASS_NAME` | Parse class that holds the records. Default `Certification`. |
+
+```powershell
+$env:BACK4APP_APP_ID = "<application id>"
+$env:BACK4APP_REST_API_KEY = "<REST API key>"
+dotnet run --project src/CertDownloader.Sync -- sync microsoft --dry-run
+```
+
+### Parse class fields
+
+Each manifest entry becomes one object of the class, identified by `syncKey` (`<provider>:<certificationId>`).
+
+| Field | Type | Source |
+|---|---|---|
+| `syncKey` | String | `<provider>:<certificationId>`. Unique per entry. |
+| `provider` | String | Provider name. |
+| `certificationId` | String | Manifest `CertificationId`. |
+| `title` | String | Certification title. |
+| `relativePdfPath` | String | PDF path relative to the provider output folder. |
+| `sha256` | String | SHA-256 of the PDF. |
+| `shareLink` | String | Share link. Omitted when the manifest has none, and deleted on update if it is removed. |
+| `downloadedAt` | Date | Download time (Parse Date, UTC). |
+
+### Sync exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | Success, or the manifest has no entries |
+| 1 | One or more entries failed to sync. The failed keys and messages are printed. |
+| 3 | Configuration error: missing manifest, invalid manifest JSON, missing credentials, non-HTTPS server URL, duplicate sync key, or authentication failure (HTTP 401 or 403) |
+| 130 | Cancelled with Ctrl+C |
+
 ## Output layout and manifest
 
 ```
