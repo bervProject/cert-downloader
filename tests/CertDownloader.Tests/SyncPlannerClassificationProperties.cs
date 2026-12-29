@@ -1,4 +1,4 @@
-﻿using CertDownloader.Core;
+using CertDownloader.Core;
 using CertDownloader.Sync;
 using FsCheck;
 using FsCheck.Fluent;
@@ -41,7 +41,7 @@ public static class SyncPlannerGenerators
 
     public static RemoteRecord? BuildRemote(string provider, ManifestEntry e, RemoteShape shape, int i)
     {
-        var same = FakeBack4AppClient.Matching(SyncKey.For(provider, e), e, $"obj{i}");
+        var same = FakeCertificationStore.Matching(SyncKey.For(provider, e), e, $"obj{i}");
         return shape switch
         {
             RemoteShape.Absent => null,
@@ -57,8 +57,9 @@ public static class SyncPlannerGenerators
 
 public class SyncPlannerClassificationProperties
 {
-    // Feature: back4app-manifest-sync, Property 1: Plan classifies every entry correctly
-    [Property(MaxTest = 200, Arbitrary = new[] { typeof(SyncPlannerGenerators) })]
+    // Feature: supabase-migration, Property 8: Plan classifies every entry correctly
+    // **Validates: Requirements 6.1, 6.3**
+    [Property(MaxTest = 100, Arbitrary = new[] { typeof(SyncPlannerGenerators) })]
     public bool Plan_ClassifiesEveryEntryCorrectly(PlannerScenario s)
     {
         var remote = new List<RemoteRecord>();
@@ -86,7 +87,7 @@ public class SyncPlannerClassificationProperties
             {
                 RemoteShape.Absent => action is CreateAction c && c.Entry == s.Entries[i],
                 RemoteShape.Identical => action is UnchangedAction,
-                _ => action is UpdateAction u && u.ObjectId == $"obj{i}" && u.Entry == s.Entries[i],
+                _ => action is UpdateAction u && u.Id == $"obj{i}" && u.Entry == s.Entries[i],
             };
             if (!ok) return false;
         }

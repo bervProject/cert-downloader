@@ -1,6 +1,6 @@
 namespace CertDownloader.Sync;
 
-/// <summary>Thrown when Back4App settings are missing or invalid.</summary>
+/// <summary>Thrown when Supabase settings are missing or invalid.</summary>
 public sealed class SyncConfigurationException : Exception
 {
     public SyncConfigurationException(string message) : base(message)

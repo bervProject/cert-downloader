@@ -29,12 +29,12 @@ public static class SyncDryRunGenerators
 
 public class SyncDryRunProperties
 {
-    // Feature: back4app-manifest-sync, Property 6: Dry run performs no writes
-    // **Validates: Requirements 4.7, 4.8**
+    // Feature: supabase-migration, Property 11: Dry run performs no writes
+    // **Validates: Requirements 5.5**
     [Property(MaxTest = 100, Arbitrary = new[] { typeof(SyncDryRunGenerators) })]
     public bool DryRun_IssuesNoWrites_AndReportsPlanCounts(DryRunScenario s)
     {
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
         var expectedCreate = 0;
         var expectedUpdate = 0;
         var expectedUnchanged = 0;
@@ -49,23 +49,23 @@ public class SyncDryRunProperties
                     expectedCreate++;
                     break;
                 case 1:
-                    fake.Seed(FakeBack4AppClient.Matching(key, e));
+                    fake.Seed(FakeCertificationStore.Matching(key, e));
                     expectedUnchanged++;
                     break;
                 default:
-                    fake.Seed(FakeBack4AppClient.Matching(key, e) with { Name = e.Title + "!" });
+                    fake.Seed(FakeCertificationStore.Matching(key, e) with { Name = e.Title + "!" });
                     expectedUpdate++;
                     break;
             }
         }
 
-        var before = fake.Records.OrderBy(r => r.ObjectId, StringComparer.Ordinal).ToList();
+        var before = fake.Records.OrderBy(r => r.Id, StringComparer.Ordinal).ToList();
 
         var report = new SyncRunner(fake)
             .RunAsync(s.Provider, s.Entries, dryRun: true, CancellationToken.None)
             .GetAwaiter().GetResult();
 
-        var after = fake.Records.OrderBy(r => r.ObjectId, StringComparer.Ordinal).ToList();
+        var after = fake.Records.OrderBy(r => r.Id, StringComparer.Ordinal).ToList();
 
         return fake.BatchCalls == 0
             && fake.WriteAttempts == 0

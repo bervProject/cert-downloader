@@ -28,17 +28,15 @@ internal static class SyncCommand
         Func<string, string?> getEnv,
         TextWriter stdout,
         TextWriter stderr,
-        Func<Back4AppSettings, IBack4AppClient> clientFactory,
+        Func<SupabaseSettings, ICertificationStore> clientFactory,
         CancellationToken ct)
     {
         string[] secrets = [];
         try
         {
             // Settings first: configuration errors must occur before any network access.
-            var settings = Back4AppSettings.FromEnvironment(getEnv);
-            secrets = settings.MasterKey is null
-                ? [settings.AppId, settings.RestApiKey]
-                : [settings.AppId, settings.RestApiKey, settings.MasterKey];
+            var settings = SupabaseSettings.FromEnvironment(getEnv);
+            secrets = [settings.ApiKey];
             var reporter = new SyncReporter(stdout, secrets);
 
             var outputDir = output ?? ConfigurationLoader.Load(configPath).OutputDirectory;

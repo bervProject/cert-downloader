@@ -1,6 +1,6 @@
 namespace CertDownloader.Sync;
 
-/// <summary>Splits write operations into batches that respect the Parse /batch limit.</summary>
+/// <summary>Splits write operations into batches that respect a maximum batch size.</summary>
 public static class Batcher
 {
     public const int DefaultSize = 50;

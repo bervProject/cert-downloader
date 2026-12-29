@@ -2,15 +2,15 @@
 
 ## Overview
 
-The `linkedin-sync <provider>` command is a second command of the existing `CertDownloader.Sync` console project. It reads the provider's certification records from Back4App (read only, REST API key only), compares each record with a local ledger of what was last written to LinkedIn, and drives a visible Playwright browser to add missing certifications and to edit changed ones.
+The `linkedin-sync <provider>` command is a second command of the existing `CertDownloader.Sync` console project. It reads the provider's certification records from Supabase (read only, publishable key only), compares each record with a local ledger of what was last written to LinkedIn, and drives a visible Playwright browser to add missing certifications and to edit changed ones.
 
 Key decisions:
 
 - **Pure core, thin browser adapter.** Planning, change detection, form-value mapping, matching, ledger handling, pacing and failure policy are pure or file-based code with no Playwright reference. A single interface, `ILinkedInSession`, hides the browser. Property-based tests run against a fake session. The Playwright adapter is verified by a manual smoke run.
-- **Ledger snapshot decides changes.** Changes are detected by comparing Back4App values with the `Synced_Snapshot` in the local ledger, not by reading LinkedIn. This keeps the diff deterministic and testable. LinkedIn is read only to find an existing entry (adoption and edit lookup).
+- **Ledger snapshot decides changes.** Changes are detected by comparing Supabase values with the `Synced_Snapshot` in the local ledger, not by reading LinkedIn. This keeps the diff deterministic and testable. LinkedIn is read only to find an existing entry (adoption and edit lookup).
 - **Month-and-year granularity.** LinkedIn stores no day, so the snapshot stores `yyyy-MM`. A change of day inside the same month is not a change.
-- **Absent never clears.** A field that is absent in Back4App is never reported as changed and never cleared on LinkedIn. This mirrors the existing Back4App sync rule.
-- **Read-only Back4App access.** A new `Back4AppSettings.FromEnvironmentReadOnly` requires `BACK4APP_APP_ID` and `BACK4APP_REST_API_KEY`, and drops `BACK4APP_MASTER_KEY` even when it is set. The existing `Back4AppClient.GetByProviderAsync` is reused unchanged and sends only GET requests. `SyncCommand` and the `sync` command keep their current settings path.
+- **Absent never clears.** A field that is absent in Supabase is never reported as changed and never cleared on LinkedIn. This mirrors the existing Supabase sync rule.
+- **Read-only Supabase access.** A new `SupabaseSettings.FromEnvironmentReadOnly` requires `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, and never reads `SUPABASE_SECRET_KEY`, even when it is set. `SupabaseClient.GetByProviderAsync` is reused unchanged and sends only GET requests. The `sync` command keeps `SupabaseSettings.FromEnvironment`.
 - **Source label.** `CertDownloader.Sync` stores `Source = "Azure"` for the `microsoft` provider (`SourceMap`). The default issuer mapping is therefore `Azure` to `Microsoft`.
 - **Playwright dependency.** `Microsoft.Playwright` is added to `CertDownloader.Sync`. The previous Sync design avoided it, but requirement 12.1 places the command in this project, and the Playwright browsers are already installed for the downloader. The alternative, a separate project that references Sync, would need the session interface moved out of Sync and adds a project for one adapter.
 - **Fragile UI isolated.** All LinkedIn page addresses and locators live in one class, `LinkedInSelectors`, using role and label locators. The first implementation task is a spike that confirms the Add_Form, Edit_Form and entry list on a real profile.
@@ -21,8 +21,8 @@ Key decisions:
 ```mermaid
 flowchart TD
     CLI[Program.cs linkedin-sync] --> Cmd[LinkedInSyncCommand]
-    Cmd --> Env[Back4AppSettings.FromEnvironmentReadOnly]
-    Cmd --> B4A[Back4AppClient.GetByProviderAsync]
+    Cmd --> Env[SupabaseSettings.FromEnvironmentReadOnly]
+    Cmd --> B4A[SupabaseClient.GetByProviderAsync]
     Cmd --> Map[IssuerMap]
     Cmd --> Led[LedgerStore]
     B4A --> Plan[LinkedInPlanner]
@@ -44,7 +44,7 @@ Run sequence for a non-dry run:
 sequenceDiagram
     participant U as User
     participant C as Command
-    participant B as Back4App
+    participant B as Supabase
     participant R as Runner
     participant S as Session
     U->>C: linkedin-sync microsoft
@@ -248,7 +248,7 @@ Runner algorithm:
    - After each write that is followed by another write, `await delay(Pacing, ct)` with `Pacing = 5 s`. Adoptions are not writes and cause no delay.
 5. Cancellation: `OperationCanceledException` propagates after the last `store.Save`. The command disposes the session, which closes the browser.
 
-The saved snapshot stores what LinkedIn confirmed, which equals the written values. Because the diff compares month and year, a confirmed result always produces an empty diff against the same Back4App record, which makes a second run idempotent.
+The saved snapshot stores what LinkedIn confirmed, which equals the written values. Because the diff compares month and year, a confirmed result always produces an empty diff against the same Supabase record, which makes a second run idempotent.
 
 ### Command
 
@@ -264,11 +264,11 @@ The saved snapshot stores what LinkedIn confirmed, which equals the written valu
 | `--limit <n>` | Maximum number of LinkedIn write operations. |
 | `--output <dir>` | Directory for failure screenshots (default: `outputDirectory`). |
 
-A permission error from Back4App (`BackendAuthenticationException`, HTTP 401 or 403) prints that the class must allow read access for the REST API key and exits with code 3 before the browser opens.
+A permission error from Supabase (`BackendAuthenticationException`, HTTP 401 or 403) prints that the table needs a select policy for the `anon` role and exits with code 3 before the browser opens.
 
 ## Data Models
 
-- `RemoteRecord` (existing): `ObjectId`, `SyncKey`, `Name`, `Link`, `AchievedDate`, `Expiration`.
+- `RemoteRecord` (existing): `Id`, `SyncKey`, `Name`, `Link`, `AchievedDate`, `Expiration`.
 - `CertSnapshot`, `YearMonth`, `Field` as above. `YearMonth` is built from a `DateOnly` using its UTC calendar date as stored by `RecordMapper`.
 - `AddFormValues`: `Name`, `Issuer`, `Issued`, `Expires`, `NoExpiry` (`true` iff `Expires` is null), `Url`.
 - `EditPlan`: the set of `Field`s to change with their new values, plus `NoExpiry = false` when `Expires` is in the set.
@@ -278,10 +278,10 @@ A permission error from Back4App (`BackendAuthenticationException`, HTTP 401 or 
 
 | Condition | Behavior | Exit code |
 |---|---|---|
-| Missing `BACK4APP_APP_ID` or `BACK4APP_REST_API_KEY`, bad URL | Name the variable, no browser | 3 |
-| `BACK4APP_MASTER_KEY` set | Ignored, never sent | n/a |
-| Back4App 401 or 403 | Message about read permission for the REST API key | 3 |
-| Back4App transient failure after retries | Message, no browser | 1 |
+| Missing `SUPABASE_URL` or `SUPABASE_PUBLISHABLE_KEY`, bad URL | Name the variable, no browser | 3 |
+| `SUPABASE_SECRET_KEY` set | Ignored, never sent | n/a |
+| Supabase 401 or 403 | Message that the table needs a select policy for the `anon` role | 3 |
+| Supabase transient failure after retries | Message, no browser | 1 |
 | Ledger file unparsable | Print path, file untouched | 3 |
 | Issuer map unreadable | Print path | 3 |
 | Login not completed in 5 minutes | Close browser | 1 |
@@ -314,7 +314,7 @@ A property is a statement that holds for all valid inputs. Each is implemented b
 
 ### Property 1: Planner classifies every record exactly once
 
-*For any* list of Back4App records with distinct Sync_Keys, any ledger and any issuer map, the plan has exactly one item per record, and the item is `UnmappedItem` iff the Source has no mapping, otherwise `AddCandidate` iff the Sync_Key is not in the ledger, otherwise `UpdateItem` iff `Diff` is not `None`, otherwise `UnchangedItem`. `UpdateItem`s exist only for Sync_Keys in the ledger, and each Sync_Key is `Source:SourceCertificationId` of its record.
+*For any* list of Supabase records with distinct Sync_Keys, any ledger and any issuer map, the plan has exactly one item per record, and the item is `UnmappedItem` iff the Source has no mapping, otherwise `AddCandidate` iff the Sync_Key is not in the ledger, otherwise `UpdateItem` iff `Diff` is not `None`, otherwise `UnchangedItem`. `UpdateItem`s exist only for Sync_Keys in the ledger, and each Sync_Key is `Source:SourceCertificationId` of its record.
 
 **Validates: Requirements 2.1, 2.2, 2.3, 2.4, 2.5, 7.8, 11.3**
 
@@ -402,15 +402,15 @@ A property is a statement that holds for all valid inputs. Each is implemented b
 
 **Validates: Requirements 11.1, 11.2**
 
-### Property 16: The master key is never sent
+### Property 16: The secret key is never sent
 
-*For any* environment that contains a non-blank `BACK4APP_MASTER_KEY`, the read-only settings carry no master key, and every HTTP request made by the client built from them has the `X-Parse-REST-API-Key` header and no `X-Parse-Master-Key` header and uses the GET method.
+*For any* environment that contains a non-blank `SUPABASE_SECRET_KEY`, the read-only settings carry the value of `SUPABASE_PUBLISHABLE_KEY` as their key, and every HTTP request made by the client built from them has the `apikey` header, never contains the secret key value, and uses the GET method.
 
 **Validates: Requirements 1.5, 1.6, 1.7**
 
 ### Property 17: Secrets are redacted from output
 
-*For any* non-empty secret strings (app id, REST API key) and any message that contains them, the redacted output contains none of them.
+*For any* non-empty secret strings (Supabase URL, publishable key) and any message that contains them, the redacted output contains none of them.
 
 **Validates: Requirements 1.9**
 

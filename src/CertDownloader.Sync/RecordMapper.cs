@@ -1,114 +1,95 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Text.Json.Nodes;
 using CertDownloader.Core;
-
 namespace CertDownloader.Sync;
-
 /// <summary>
-/// Maps manifest entries to the Back4App class fields:
-/// Source, SourceCertificationId, Name (title), Link (share link), AchievedDate (start date) and
-/// Expiration (expiration date). Dates are compared and written by UTC calendar date.
+/// Maps manifest entries to the Supabase table columns:
+/// source, source_certification_id, name (title), link (share link), achieved_date (start date) and
+/// expiration (expiration date). Dates are <c>date</c> columns sent and read as yyyy-MM-dd.
 /// </summary>
 public static class RecordMapper
 {
+    private const string DateFormat = "yyyy-MM-dd";
+
     public static JsonObject ToCreatePayload(string provider, ManifestEntry entry)
     {
         var obj = new JsonObject
         {
-            ["Source"] = SourceMap.For(provider),
-            ["SourceCertificationId"] = SyncKey.SourceId(entry),
-            ["Name"] = entry.Title,
+            ["source"] = SourceMap.For(provider),
+            ["source_certification_id"] = SyncKey.SourceId(entry),
+            ["name"] = entry.Title,
         };
-
         if (entry.ShareLink is not null)
         {
-            obj["Link"] = entry.ShareLink;
+            obj["link"] = entry.ShareLink;
         }
-
         if (entry.StartDate is { } start)
         {
-            obj["AchievedDate"] = ToParseDate(start);
+            obj["achieved_date"] = FormatDate(start);
         }
-
         if (entry.ExpirationDate is { } expiration)
         {
-            obj["Expiration"] = ToParseDate(expiration);
+            obj["expiration"] = FormatDate(expiration);
         }
-
         return obj;
     }
 
     /// <summary>
-    /// Fields to change on an existing record. Name is always set. Link, AchievedDate and Expiration are set
-    /// only when the manifest has a value that differs from <paramref name="remote"/>, so a stored value is
-    /// never deleted and a stored time of day is kept when the date already matches.
+    /// Columns to change on an existing row. name is always set. link, achieved_date and expiration are set
+    /// only when the manifest has a value that differs from <paramref name="remote"/>. No key is ever null,
+    /// so a stored value is never cleared.
     /// </summary>
     public static JsonObject ToUpdatePayload(ManifestEntry entry, RemoteRecord? remote = null)
     {
-        var obj = new JsonObject { ["Name"] = entry.Title };
-
+        var obj = new JsonObject { ["name"] = entry.Title };
         if (entry.ShareLink is not null && entry.ShareLink != remote?.Link)
         {
-            obj["Link"] = entry.ShareLink;
+            obj["link"] = entry.ShareLink;
         }
-
         if (entry.StartDate is { } start && start != remote?.AchievedDate)
         {
-            obj["AchievedDate"] = ToParseDate(start);
+            obj["achieved_date"] = FormatDate(start);
         }
-
         if (entry.ExpirationDate is { } expiration && expiration != remote?.Expiration)
         {
-            obj["Expiration"] = ToParseDate(expiration);
+            obj["expiration"] = FormatDate(expiration);
         }
-
         return obj;
     }
 
-    public static RemoteRecord FromJson(JsonObject obj)
+    /// <exception cref="FormatException">The row lacks id, source or source_certification_id, or a date is malformed.</exception>
+    public static RemoteRecord FromJson(JsonObject row)
     {
-        var source = GetString(obj, "Source");
-        var sourceId = GetString(obj, "SourceCertificationId");
+        var source = GetString(row, "source");
+        var sourceId = GetString(row, "source_certification_id");
         return new RemoteRecord(
-            ObjectId: GetString(obj, "objectId"),
+            Id: GetString(row, "id"),
             SyncKey: $"{source}:{sourceId}",
-            Name: OptionalString(obj, "Name"),
-            Link: OptionalString(obj, "Link"),
-            AchievedDate: ReadDateOnly(obj["AchievedDate"]),
-            Expiration: ReadDateOnly(obj["Expiration"]));
+            Name: OptionalString(row, "name"),
+            Link: OptionalString(row, "link"),
+            AchievedDate: OptionalDate(row, "achieved_date"),
+            Expiration: OptionalDate(row, "expiration"));
     }
 
-    internal static JsonObject ToParseDate(DateOnly value) => new()
+    private static string FormatDate(DateOnly value) => value.ToString(DateFormat, CultureInfo.InvariantCulture);
+
+    private static DateOnly? OptionalDate(JsonObject row, string name)
     {
-        ["__type"] = "Date",
-        ["iso"] = value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "T00:00:00.000Z",
-    };
-
-    /// <summary>The UTC calendar date of a Parse Date or ISO string; null when missing or unparsable.</summary>
-    internal static DateOnly? ReadDateOnly(JsonNode? node)
-    {
-        try
-        {
-            string? iso = node switch
-            {
-                JsonObject o => o["iso"] is JsonValue iv && iv.TryGetValue<string>(out var i) ? i : null,
-                JsonValue v when v.TryGetValue<string>(out var s) => s,
-                _ => null,
-            };
-
-            if (iso is null
-                || !DateTimeOffset.TryParse(iso, CultureInfo.InvariantCulture,
-                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed))
-            {
-                return null;
-            }
-
-            return DateOnly.FromDateTime(parsed.UtcDateTime);
-        }
-        catch (InvalidOperationException)
+        if (row[name] is null)
         {
             return null;
         }
+        var text = OptionalString(row, name)
+            ?? throw new FormatException($"Invalid '{name}' in remote record.");
+        // The table is managed elsewhere, so the column may be a date or a timestamp (2024-01-31T00:00:00+00:00).
+        // Only the leading yyyy-MM-dd calendar date is used.
+        if (text.Length > DateFormat.Length && (text[DateFormat.Length] is 'T' or ' '))
+        {
+            text = text[..DateFormat.Length];
+        }
+        return DateOnly.TryParseExact(text, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? d
+            : throw new FormatException($"Invalid '{name}' in remote record.");
     }
 
     private static string? OptionalString(JsonObject obj, string name) =>

@@ -70,7 +70,7 @@ public class SyncReporterAndCancellationTests
     [Fact]
     public async Task Runner_PreCancelled_SendsNoRequests_AndThrows()
     {
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
         using var cts = new CancellationTokenSource();
         cts.Cancel();
 
@@ -106,10 +106,10 @@ public class SyncReporterAndCancellationTests
 
             var env = new Dictionary<string, string>
             {
-                [Back4AppSettings.AppIdVariable] = "app-id-value",
-                [Back4AppSettings.RestApiKeyVariable] = "rest-key-value",
+                [SupabaseSettings.UrlVariable] = "https://proj.supabase.co",
+                [SupabaseSettings.SecretKeyVariable] = "secret-key-value",
             };
-            var fake = new FakeBack4AppClient();
+            var fake = new FakeCertificationStore();
             using var cts = new CancellationTokenSource();
             cts.Cancel();
             var err = new StringWriter();
@@ -129,7 +129,7 @@ public class SyncReporterAndCancellationTests
         }
     }
 
-    private sealed class CancelAfterFirstBatchClient(CancellationTokenSource cts) : IBack4AppClient
+    private sealed class CancelAfterFirstBatchClient(CancellationTokenSource cts) : ICertificationStore
     {
         public int BatchCalls { get; private set; }
 

@@ -1,6 +1,6 @@
-﻿namespace CertDownloader.Sync;
+namespace CertDownloader.Sync;
 
-/// <summary>Maps a provider name to the Source label stored in Back4App.</summary>
+/// <summary>Maps a provider name to the Source label stored in Supabase.</summary>
 public static class SourceMap
 {
     private static readonly IReadOnlyDictionary<string, string> Sources =

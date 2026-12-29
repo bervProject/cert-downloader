@@ -46,19 +46,19 @@ public static class SyncIdempotenceGenerators
 
 public class SyncIdempotenceProperties
 {
-    // Feature: back4app-manifest-sync, Property 7: Sync is idempotent
-    // **Validates: Requirements 6.1**
+    // Feature: supabase-migration, Property 9: Sync is idempotent
+    // **Validates: Requirements 6.2**
     [Property(MaxTest = 100, Arbitrary = new[] { typeof(SyncIdempotenceGenerators) })]
     public bool Sync_RunTwice_SecondRunWritesNothingAndStateUnchanged(IdempotenceScenario s)
     {
-        var fake = new FakeBack4AppClient { PageSize = 7 };
+        var fake = new FakeCertificationStore { PageSize = 7 };
         for (var i = 0; i < s.Entries.Length; i++)
         {
             var e = s.Entries[i];
             var key = SyncKey.For(s.Provider, e.CertificationId);
             if (s.RemoteKinds[i] == 1)
             {
-                fake.Seed(FakeBack4AppClient.Matching(key, e));
+                fake.Seed(FakeCertificationStore.Matching(key, e));
             }
             else if (s.RemoteKinds[i] == 2)
             {
@@ -92,14 +92,14 @@ public class SyncIdempotenceProperties
     [Property(MaxTest = 100, Arbitrary = new[] { typeof(SyncIdempotenceGenerators) })]
     public bool Sync_WithDates_SecondRunIsNoOpAndRemoteHoldsEntryDates(IdempotenceScenario s)
     {
-        var fake = new FakeBack4AppClient { PageSize = 7 };
+        var fake = new FakeCertificationStore { PageSize = 7 };
         for (var i = 0; i < s.Entries.Length; i++)
         {
             var e = s.Entries[i];
             var key = SyncKey.For(s.Provider, e.CertificationId);
             if (s.RemoteKinds[i] == 1)
             {
-                fake.Seed(FakeBack4AppClient.Matching(key, e));
+                fake.Seed(FakeCertificationStore.Matching(key, e));
             }
             else if (s.RemoteKinds[i] == 2)
             {
@@ -134,6 +134,6 @@ public class SyncIdempotenceProperties
     }
 
 
-    private static List<RemoteRecord> Snapshot(FakeBack4AppClient fake) =>
-        fake.Records.OrderBy(r => r.ObjectId, StringComparer.Ordinal).ToList();
+    private static List<RemoteRecord> Snapshot(FakeCertificationStore fake) =>
+        fake.Records.OrderBy(r => r.Id, StringComparer.Ordinal).ToList();
 }

@@ -2,10 +2,10 @@ using CertDownloader.Sync;
 
 namespace CertDownloader.Tests;
 
-/// <summary>In-memory IBack4AppClient for sync tests.</summary>
-public sealed class FakeBack4AppClient : IBack4AppClient
+/// <summary>In-memory ICertificationStore for sync tests.</summary>
+public sealed class FakeCertificationStore : ICertificationStore
 {
-    private readonly Dictionary<string, RemoteRecord> _store = new(); // objectId -> record
+    private readonly Dictionary<string, RemoteRecord> _store = new(); // id -> record
     private int _nextId = 1;
 
     /// <summary>Number of records returned per page (GetByProviderAsync pages internally).</summary>
@@ -30,8 +30,8 @@ public sealed class FakeBack4AppClient : IBack4AppClient
 
     public RemoteRecord Seed(RemoteRecord record)
     {
-        var stored = string.IsNullOrEmpty(record.ObjectId) ? record with { ObjectId = NewId() } : record;
-        _store[stored.ObjectId] = stored;
+        var stored = string.IsNullOrEmpty(record.Id) ? record with { Id = NewId() } : record;
+        _store[stored.Id] = stored;
         return stored;
     }
 
@@ -40,7 +40,7 @@ public sealed class FakeBack4AppClient : IBack4AppClient
         var prefix = SourceMap.For(provider) + ":";
         var matching = _store.Values
             .Where(r => r.SyncKey.StartsWith(prefix, StringComparison.Ordinal))
-            .OrderBy(r => r.ObjectId, StringComparer.Ordinal)
+            .OrderBy(r => r.Id, StringComparer.Ordinal)
             .ToList();
 
         var size = Math.Max(1, PageSize);
@@ -84,12 +84,12 @@ public sealed class FakeBack4AppClient : IBack4AppClient
                         c.Entry.StartDate, c.Entry.ExpirationDate);
                     break;
                 case UpdateAction u:
-                    if (!_store.ContainsKey(u.ObjectId))
+                    if (!_store.ContainsKey(u.Id))
                     {
-                        results.Add(new WriteResult(write.SyncKey, false, $"Object not found: {u.ObjectId}"));
+                        results.Add(new WriteResult(write.SyncKey, false, $"Object not found: {u.Id}"));
                         continue;
                     }
-                    _store[u.ObjectId] = ApplyUpdate(_store[u.ObjectId], u.Entry);
+                    _store[u.Id] = ApplyUpdate(_store[u.Id], u.Entry);
                     break;
                 default:
                     results.Add(new WriteResult(write.SyncKey, false, $"Unsupported action: {write.GetType().Name}"));
@@ -114,6 +114,6 @@ public sealed class FakeBack4AppClient : IBack4AppClient
     };
 
     /// <summary>A remote record holding exactly the entry's values.</summary>
-    public static RemoteRecord Matching(string syncKey, CertDownloader.Core.ManifestEntry e, string objectId = "") =>
-        new(objectId, syncKey, e.Title, e.ShareLink, e.StartDate, e.ExpirationDate);
+    public static RemoteRecord Matching(string syncKey, CertDownloader.Core.ManifestEntry e, string id = "") =>
+        new(id, syncKey, e.Title, e.ShareLink, e.StartDate, e.ExpirationDate);
 }

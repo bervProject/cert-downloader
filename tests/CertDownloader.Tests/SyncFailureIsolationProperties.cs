@@ -32,12 +32,12 @@ public static class SyncFailureIsolationGenerators
 
 public class SyncFailureIsolationProperties
 {
-    // Feature: back4app-manifest-sync, Property 8: Failures are isolated per entry
-    // **Validates: Requirements 5.3, 5.4, 5.5**
+    // Feature: supabase-migration, Property 10: Failures are isolated per write
+    // **Validates: Requirements 5.4**
     [Property(MaxTest = 100, Arbitrary = new[] { typeof(SyncFailureIsolationGenerators) })]
     public bool Sync_FailingSubset_ReportsExactlyFailedKeysAppliesRestAndExitCodeMatches(FailureIsolationScenario s)
     {
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
         var needsWrite = new List<int>();
         for (var i = 0; i < s.Entries.Length; i++)
         {
@@ -45,7 +45,7 @@ public class SyncFailureIsolationProperties
             var key = SyncKey.For(s.Provider, e.CertificationId);
             if (s.AlreadySynced[i])
             {
-                fake.Seed(FakeBack4AppClient.Matching(key, e));
+                fake.Seed(FakeCertificationStore.Matching(key, e));
             }
             else
             {

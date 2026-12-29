@@ -1,13 +1,13 @@
-﻿using CertDownloader.Core;
+using CertDownloader.Core;
 
 namespace CertDownloader.Sync;
 
 /// <summary>
-/// A record in the Back4App class. <see cref="SyncKey"/> is "&lt;Source&gt;:&lt;SourceCertificationId&gt;",
+/// A record in the Supabase table. <see cref="SyncKey"/> is "&lt;Source&gt;:&lt;SourceCertificationId&gt;",
 /// computed from the record's fields (it is not stored).
 /// </summary>
 public sealed record RemoteRecord(
-    string ObjectId,
+    string Id,
     string SyncKey,
     string? Name,
     string? Link,
@@ -19,7 +19,7 @@ public abstract record SyncAction(string SyncKey);
 public sealed record CreateAction(string SyncKey, ManifestEntry Entry) : SyncAction(SyncKey);
 
 /// <summary>Update of an existing record. <paramref name="Remote"/> is the record as fetched, when known.</summary>
-public sealed record UpdateAction(string SyncKey, string ObjectId, ManifestEntry Entry, RemoteRecord? Remote = null)
+public sealed record UpdateAction(string SyncKey, string Id, ManifestEntry Entry, RemoteRecord? Remote = null)
     : SyncAction(SyncKey);
 
 public sealed record UnchangedAction(string SyncKey) : SyncAction(SyncKey);
@@ -82,7 +82,7 @@ public static class SyncPlanner
             }
             else
             {
-                actions.Add(new UpdateAction(key, record.ObjectId, entry, record));
+                actions.Add(new UpdateAction(key, record.Id, entry, record));
             }
         }
 

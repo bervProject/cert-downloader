@@ -1,4 +1,4 @@
-﻿using CertDownloader.Core;
+using CertDownloader.Core;
 using CertDownloader.Sync;
 using FsCheck.Xunit;
 
@@ -39,6 +39,6 @@ public class SyncPlannerDatesClassificationProperties
             && (entry.ExpirationDate is null || entry.ExpirationDate == remote.Expiration);
         return expectSame
             ? action is UnchangedAction
-            : action is UpdateAction u && u.ObjectId == "obj1" && u.Entry == entry && u.Remote == remote;
+            : action is UpdateAction u && u.Id == "obj1" && u.Entry == entry && u.Remote == remote;
     }
 }

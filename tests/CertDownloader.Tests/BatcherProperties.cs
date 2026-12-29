@@ -5,7 +5,7 @@ namespace CertDownloader.Tests;
 
 public class BatcherProperties
 {
-    // Feature: back4app-manifest-sync, Property 4: Batching preserves operations and respects the size limit
+    // Feature: supabase-migration, Batcher: Batching preserves operations and respects the size limit
     // **Validates: Requirements 4.5**
     [Property(MaxTest = 100)]
     public bool Chunk_PreservesOrderAndRespectsSizeLimit(int[] items)

@@ -23,8 +23,8 @@ public sealed class SyncCommandTests : IDisposable
 
     private static string? Env(string name) => name switch
     {
-        Back4AppSettings.AppIdVariable => "app-id-secret",
-        Back4AppSettings.RestApiKeyVariable => "rest-key-secret",
+        SupabaseSettings.UrlVariable => "https://proj.supabase.co",
+        SupabaseSettings.SecretKeyVariable => "secret-key-value",
         _ => null,
     };
 
@@ -54,7 +54,7 @@ public sealed class SyncCommandTests : IDisposable
         return path;
     }
 
-    private Task<int> Run(string? output, string configPath, IBack4AppClient client,
+    private Task<int> Run(string? output, string configPath, ICertificationStore client,
         Func<string, string?>? env = null, bool dryRun = false) =>
         SyncCommand.RunAsync("microsoft", output, dryRun, configPath, env ?? Env, _out, _err, _ => client,
             CancellationToken.None);
@@ -75,7 +75,7 @@ public sealed class SyncCommandTests : IDisposable
         var cfgOut = Path.Combine(_root, "cfg");
         SaveManifest(cliOut, "microsoft", Entry("a"));
         // The configured directory has no manifest; success proves --output was used.
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(cliOut, WriteConfig(cfgOut), fake);
 
@@ -88,7 +88,7 @@ public sealed class SyncCommandTests : IDisposable
     {
         var cfgOut = Path.Combine(_root, "cfg");
         SaveManifest(cfgOut, "microsoft", Entry("a"), Entry("b"));
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(null, WriteConfig(cfgOut), fake);
 
@@ -100,7 +100,7 @@ public sealed class SyncCommandTests : IDisposable
     public async Task MissingManifest_Returns3AndNamesExpectedPath()
     {
         var outDir = Path.Combine(_root, "empty");
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(outDir, MissingConfig, fake);
 
@@ -114,7 +114,7 @@ public sealed class SyncCommandTests : IDisposable
     {
         var outDir = Path.Combine(_root, "bad");
         WriteManifest(outDir, "microsoft", "{ not json");
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(outDir, MissingConfig, fake);
 
@@ -127,7 +127,7 @@ public sealed class SyncCommandTests : IDisposable
     {
         var outDir = Path.Combine(_root, "emptym");
         SaveManifest(outDir, "microsoft");
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(outDir, MissingConfig, fake);
 
@@ -141,7 +141,7 @@ public sealed class SyncCommandTests : IDisposable
     {
         var outDir = Path.Combine(_root, "dup");
         SaveManifest(outDir, "microsoft", Entry("a"), Entry("a"));
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(outDir, MissingConfig, fake);
 
@@ -151,13 +151,13 @@ public sealed class SyncCommandTests : IDisposable
     }
 
     [Theory]
-    [InlineData(Back4AppSettings.AppIdVariable)]
-    [InlineData(Back4AppSettings.RestApiKeyVariable)]
+    [InlineData(SupabaseSettings.UrlVariable)]
+    [InlineData(SupabaseSettings.SecretKeyVariable)]
     public async Task MissingSettings_Returns3(string missingVariable)
     {
         var outDir = Path.Combine(_root, "set");
         SaveManifest(outDir, "microsoft", Entry("a"));
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(outDir, MissingConfig, fake, n => n == missingVariable ? null : Env(n));
 
@@ -174,8 +174,7 @@ public sealed class SyncCommandTests : IDisposable
         var code = await Run(outDir, MissingConfig, new AuthFailingClient());
 
         Assert.Equal(3, code);
-        Assert.DoesNotContain("rest-key-secret", _err.ToString());
-        Assert.DoesNotContain("app-id-secret", _err.ToString());
+        Assert.DoesNotContain("secret-key-value", _err.ToString());
     }
 
     [Fact]
@@ -183,7 +182,7 @@ public sealed class SyncCommandTests : IDisposable
     {
         var outDir = Path.Combine(_root, "fail");
         SaveManifest(outDir, "microsoft", Entry("a"), Entry("b"));
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
         fake.FailingSyncKeys.Add(SyncKey.For("microsoft", "b"));
 
         var code = await Run(outDir, MissingConfig, fake);
@@ -197,7 +196,7 @@ public sealed class SyncCommandTests : IDisposable
     {
         var outDir = Path.Combine(_root, "ok");
         SaveManifest(outDir, "microsoft", Entry("a"), Entry("b"));
-        var fake = new FakeBack4AppClient();
+        var fake = new FakeCertificationStore();
 
         var code = await Run(outDir, MissingConfig, fake);
 
@@ -206,10 +205,119 @@ public sealed class SyncCommandTests : IDisposable
         Assert.Contains("Created: 2", _out.ToString());
     }
 
-    private sealed class AuthFailingClient : IBack4AppClient
+    [Fact]
+    public async Task DuplicateKeys_NamesSyncKeyOnStderr_AndSendsNoRequest()
+    {
+        var outDir = Path.Combine(_root, "dupname");
+        SaveManifest(outDir, "microsoft", Entry("a"), Entry("a"));
+        var fake = new FakeCertificationStore();
+
+        var code = await Run(outDir, MissingConfig, fake);
+
+        Assert.Equal(3, code);
+        Assert.Contains(SyncKey.For("microsoft", "a"), _err.ToString());
+        Assert.Equal(0, fake.PagesFetched);
+        Assert.Equal(0, fake.BatchCalls);
+    }
+
+    [Fact]
+    public async Task AuthenticationError_PrintsAuthenticationMessage()
+    {
+        var outDir = Path.Combine(_root, "authmsg");
+        SaveManifest(outDir, "microsoft", Entry("a"));
+
+        var code = await Run(outDir, MissingConfig, new AuthFailingClient());
+
+        Assert.Equal(3, code);
+        Assert.Contains("Authentication error", _err.ToString());
+    }
+
+    [Fact]
+    public async Task Failures_PrintSummaryWithFailedKey_AndExit1()
+    {
+        var outDir = Path.Combine(_root, "summary");
+        SaveManifest(outDir, "microsoft", Entry("a"), Entry("b"));
+        var fake = new FakeCertificationStore();
+        fake.FailingSyncKeys.Add(SyncKey.For("microsoft", "b"));
+
+        var code = await Run(outDir, MissingConfig, fake);
+
+        Assert.Equal(1, code);
+        var text = _out.ToString();
+        Assert.Contains("Created: 1", text);
+        Assert.Contains("Failed: 1", text);
+        Assert.Contains(SyncKey.For("microsoft", "b"), text);
+    }
+
+    [Fact]
+    public async Task DryRun_PrintsPlan_WritesNothing_AndExit0()
+    {
+        var outDir = Path.Combine(_root, "dry");
+        SaveManifest(outDir, "microsoft", Entry("a"), Entry("b"));
+        var fake = new FakeCertificationStore();
+
+        var code = await Run(outDir, MissingConfig, fake, dryRun: true);
+
+        Assert.Equal(0, code);
+        Assert.Contains("Planned create: 2", _out.ToString());
+        Assert.Equal(0, fake.WriteAttempts);
+        Assert.Empty(fake.Records);
+    }
+
+    [Fact]
+    public async Task SecondRun_ReportsZeroCreatesAndUpdates()
+    {
+        var outDir = Path.Combine(_root, "twice");
+        SaveManifest(outDir, "microsoft", Entry("a"), Entry("b"));
+        var fake = new FakeCertificationStore();
+
+        Assert.Equal(0, await Run(outDir, MissingConfig, fake));
+        Assert.Contains("Created: 2", _out.ToString());
+        _out.GetStringBuilder().Clear();
+
+        Assert.Equal(0, await Run(outDir, MissingConfig, fake));
+        var text = _out.ToString();
+        Assert.Contains("Created: 0", text);
+        Assert.Contains("Updated: 0", text);
+        Assert.Contains("Unchanged: 2", text);
+    }
+
+    [Fact]
+    public async Task Sync_ParsesProviderOutputAndDryRun()
+    {
+        // Runs the real executable. A missing manifest gives exit 3 and names the path built
+        // from <provider> and --output, without any network access.
+        var dll = Path.Combine(AppContext.BaseDirectory, "CertDownloader.Sync.dll");
+        var outDir = Path.Combine(_root, "cli-parse");
+        var psi = new System.Diagnostics.ProcessStartInfo("dotnet")
+        {
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            WorkingDirectory = _root,
+        };
+        foreach (var arg in new[] { dll, "sync", "microsoft", "--output", outDir, "--dry-run" })
+        {
+            psi.ArgumentList.Add(arg);
+        }
+        psi.Environment[SupabaseSettings.UrlVariable] = "https://proj.supabase.co";
+        psi.Environment[SupabaseSettings.SecretKeyVariable] = "secret-key-value";
+
+        using var process = System.Diagnostics.Process.Start(psi)!;
+        var stderrTask = process.StandardError.ReadToEndAsync();
+        var stdoutTask = process.StandardOutput.ReadToEndAsync();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        await process.WaitForExitAsync(timeout.Token);
+        var stderr = await stderrTask;
+        await stdoutTask;
+
+        Assert.Equal(3, process.ExitCode);
+        Assert.Contains(SyncCommand.ResolveManifestPath(outDir, "microsoft"), stderr);
+    }
+
+    private sealed class AuthFailingClient : ICertificationStore
     {
         public Task<IReadOnlyList<RemoteRecord>> GetByProviderAsync(string provider, CancellationToken ct) =>
-            throw new BackendAuthenticationException("Rejected app-id-secret / rest-key-secret (401).");
+            throw new BackendAuthenticationException("Rejected secret-key-value (401).");
 
         public Task<IReadOnlyList<WriteResult>> WriteBatchAsync(IReadOnlyList<SyncAction> writes, CancellationToken ct) =>
             throw new BackendAuthenticationException("Rejected (401).");

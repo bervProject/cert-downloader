@@ -18,7 +18,7 @@ public enum SecretRunOutcome
     BatchOperationError,
 }
 
-public sealed record SecretScenario(string AppId, string ApiKey, SecretRunOutcome Outcome);
+public sealed record SecretScenario(string ApiKey, SecretRunOutcome Outcome);
 
 public static class SecretScenarioArbitrary
 {
@@ -34,10 +34,15 @@ public static class SecretScenarioArbitrary
 
     public static Arbitrary<SecretScenario> Scenarios() =>
         Arb.From(
-            from a in Gen.Choose(0, int.MaxValue)
             from k in Gen.Choose(0, int.MaxValue)
             from o in Gen.Elements(Enum.GetValues<SecretRunOutcome>())
-            select new SecretScenario(Random(a, "ID9"), Random(k, "KEY9"), o));
+            from shape in Gen.Choose(0, 2)
+            select new SecretScenario(shape switch
+            {
+                0 => Random(k, "KEY9"),
+                1 => "sb_secret_" + Random(k, "KEY9"),
+                _ => "eyJ" + Random(k, "KEY9") + "." + Random(k + 1, "KEY9") + "." + Random(k + 2, "KEY9"),
+            }, o));
 }
 
 public class SecretsNeverInOutputProperties
@@ -51,17 +56,17 @@ public class SecretsNeverInOutputProperties
     private static ManifestEntry Entry(string id) =>
         new(id, "Title " + id, "p/" + id + ".pdf", "abc", null, new DateTimeOffset(2024, 1, 2, 3, 4, 5, TimeSpan.Zero));
 
-    // Feature: back4app-manifest-sync, Property 9: Secrets never appear in output
-    // **Validates: Requirements 2.9**
+    // Feature: supabase-migration, Property 12: Secrets never appear in output
+    // **Validates: Requirements 7.4**
     [Property(MaxTest = 100, Arbitrary = [typeof(SecretScenarioArbitrary)])]
     public bool SecretsNeverAppearInReporterExceptionsOrSettingsText(SecretScenario s)
     {
-        var echo = $"Invalid app {s.AppId} with key {s.ApiKey}; headers X-Parse-Application-Id: {s.AppId}, X-Parse-REST-API-Key: {s.ApiKey}";
-        var settings = new Back4AppSettings(s.AppId, s.ApiKey, new Uri("https://parseapi.back4app.com"), "Certification");
+        var echo = $"Invalid key {s.ApiKey}; header apikey: {s.ApiKey}";
+        var settings = new SupabaseSettings(new Uri("https://proj.supabase.co"), s.ApiKey, "certifications");
         var texts = new List<string> { settings.ToString() };
 
         var writer = new StringWriter();
-        var reporter = new SyncReporter(writer, [s.AppId, s.ApiKey]);
+        var reporter = new SyncReporter(writer, [s.ApiKey]);
         var failures = new List<WriteResult>();
 
         switch (s.Outcome)
@@ -83,12 +88,9 @@ public class SecretsNeverInOutputProperties
                 break;
             case SecretRunOutcome.BatchOperationError:
                 {
-                    var body = new JsonArray(new JsonObject
-                    {
-                        ["error"] = new JsonObject { ["code"] = 141, ["error"] = echo },
-                    }).ToJsonString();
-                    using var http = new HttpClient(new FixedResponseHandler(HttpStatusCode.OK, body));
-                    var client = new Back4AppClient(http, settings, (_, _) => Task.CompletedTask);
+                    var body = new JsonObject { ["code"] = "23505", ["message"] = echo }.ToJsonString();
+                    using var http = new HttpClient(new FixedResponseHandler(HttpStatusCode.BadRequest, body));
+                    var client = new SupabaseClient(http, settings, (_, _) => Task.CompletedTask);
                     var results = client.WriteBatchAsync([new CreateAction("microsoft:a", Entry("a"))], CancellationToken.None)
                         .GetAwaiter().GetResult();
                     failures.AddRange(results);
@@ -103,14 +105,13 @@ public class SecretsNeverInOutputProperties
         reporter.Report(report, dryRun: true);
         texts.Add(writer.ToString());
 
-        return texts.All(t => !t.Contains(s.AppId, StringComparison.Ordinal)
-            && !t.Contains(s.ApiKey, StringComparison.Ordinal));
+        return texts.All(t => !t.Contains(s.ApiKey, StringComparison.Ordinal));
     }
 
-    private static string CaptureClientMessage(Back4AppSettings settings, HttpStatusCode status, string body)
+    private static string CaptureClientMessage(SupabaseSettings settings, HttpStatusCode status, string body)
     {
         using var http = new HttpClient(new FixedResponseHandler(status, body));
-        var client = new Back4AppClient(http, settings, (_, _) => Task.CompletedTask);
+        var client = new SupabaseClient(http, settings, (_, _) => Task.CompletedTask);
         try
         {
             client.GetByProviderAsync("microsoft", CancellationToken.None).GetAwaiter().GetResult();

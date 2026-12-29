@@ -4,8 +4,8 @@ using CertDownloader.Sync;
 
 var provider = new Argument<string>("provider") { Description = "Provider name, for example microsoft." };
 var output = new Option<string?>("--output") { Description = "Output directory (default: outputDirectory from certdownloader.json)." };
-var dryRun = new Option<bool>("--dry-run") { Description = "Print the plan without writing to Back4App." };
-var sync = new Command("sync", "Sync a provider manifest to Back4App.") { provider, output, dryRun };
+var dryRun = new Option<bool>("--dry-run") { Description = "Print the plan without writing to Supabase." };
+var sync = new Command("sync", "Sync a provider manifest to Supabase.") { provider, output, dryRun };
 
 sync.SetAction(async (parseResult, ct) =>
 {
@@ -27,7 +27,7 @@ sync.SetAction(async (parseResult, ct) =>
             Environment.GetEnvironmentVariable,
             Console.Out,
             Console.Error,
-            settings => new Back4AppClient(http, settings),
+            settings => new SupabaseClient(http, settings),
             cts.Token);
     }
     finally
@@ -36,5 +36,5 @@ sync.SetAction(async (parseResult, ct) =>
     }
 });
 
-var root = new RootCommand("Syncs certification manifests to Back4App.") { sync };
+var root = new RootCommand("Syncs certification manifests to Supabase.") { sync };
 return await root.Parse(args).InvokeAsync();

@@ -8,7 +8,7 @@ namespace CertDownloader.Sync;
 /// </summary>
 public sealed record SyncReport(int Created, int Updated, int Unchanged, IReadOnlyList<WriteResult> Failures);
 
-public sealed class SyncRunner(IBack4AppClient client)
+public sealed class SyncRunner(ICertificationStore client)
 {
     public async Task<SyncReport> RunAsync(
         string provider,

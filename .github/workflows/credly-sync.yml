@@ -1,0 +1,33 @@
+name: Credly sync
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the plan without writing to Supabase
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: credly-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
+      - name: Pull from Credly and sync to Supabase
+        run: >
+          dotnet run --project src/CertDownloader.Credly -c Release --
+          ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          CREDLY_USERNAME: ${{ vars.CREDLY_USERNAME }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

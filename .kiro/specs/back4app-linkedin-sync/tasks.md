@@ -1,4 +1,4 @@
-# Implementation Plan: Back4App to LinkedIn Sync
+# Implementation Plan: Supabase to LinkedIn Sync
 
 ## Overview
 
@@ -58,11 +58,11 @@ The work is C# on .NET inside `src/CertDownloader.Sync/LinkedIn/`, with tests in
     - **Property 14: URL guard allows only the user's own pages**
     - **Validates: Requirements 10.4**
 
-- [ ] 6. Implement read-only Back4App access
-  - [ ] 6.1 Add `Back4AppSettings.FromEnvironmentReadOnly` that requires `BACK4APP_APP_ID` and `BACK4APP_REST_API_KEY`, validates the server URL as today, and returns settings with no master key even when `BACK4APP_MASTER_KEY` is set; leave `FromEnvironment` and the `sync` command unchanged
+- [ ] 6. Implement read-only Supabase access
+  - [ ] 6.1 Use `SupabaseSettings.FromEnvironmentReadOnly` (added by the supabase-migration spec), which requires `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, validates the URL and table, and never reads `SUPABASE_SECRET_KEY`; leave `FromEnvironment` and the `sync` command unchanged
     - _Requirements: 1.2, 1.3, 1.5, 1.6, 1.7, 12.2_
-  - [ ]* 6.2 Write property test for the master key
-    - **Property 16: The master key is never sent**
+  - [ ]* 6.2 Write property test for the secret key
+    - **Property 16: The secret key is never sent**
     - **Validates: Requirements 1.5, 1.6, 1.7**
   - [ ]* 6.3 Write example tests for missing variables naming the variable, and for a 403 response producing the read-permission message
     - _Requirements: 1.3, 1.4, 1.8_
@@ -110,11 +110,11 @@ The work is C# on .NET inside `src/CertDownloader.Sync/LinkedIn/`, with tests in
     - **Validates: Requirements 1.9**
 
 - [ ] 10. Wire the command
-  - [ ] 10.1 Implement `LinkedInSyncCommand.RunAsync`: load read-only settings, issuer map and ledger before any network call, fetch records with `Back4AppClient.GetByProviderAsync`, plan, print the dry-run report without opening a session, otherwise run the runner; map errors to `SyncExitCodes` (3 configuration and Back4App permission, 1 failures, 130 cancelled)
+  - [ ] 10.1 Implement `LinkedInSyncCommand.RunAsync`: load read-only settings, issuer map and ledger before any network call, fetch records with `SupabaseClient.GetByProviderAsync`, plan, print the dry-run report without opening a session, otherwise run the runner; map errors to `SyncExitCodes` (3 configuration and Supabase permission, 1 failures, 130 cancelled)
     - _Requirements: 1.1, 1.3, 1.4, 1.8, 2.6, 4.4, 4.5, 8.6, 9.6, 9.7, 11.4_
   - [ ] 10.2 Register the `linkedin-sync` command in `Program.cs` with `<provider>`, `--dry-run`, `--ledger`, `--issuer-map`, `--force` (repeatable), `--limit` and `--output`, with no password option, and leave the `sync` command unchanged
     - _Requirements: 2.9, 5.5, 8.6, 12.1, 12.2, 12.3_
-  - [ ]* 10.3 Write example tests for command ordering (no session before configuration succeeds), dry-run (no session, ledger file unchanged), Back4App failure exit code, usage text on missing provider or unknown option, and that `sync` still parses
+  - [ ]* 10.3 Write example tests for command ordering (no session before configuration succeeds), dry-run (no session, ledger file unchanged), Supabase failure exit code, usage text on missing provider or unknown option, and that `sync` still parses
     - _Requirements: 1.3, 1.4, 4.4, 4.5, 12.2, 12.3_
 
 - [ ] 11. Implement the Playwright adapter
@@ -126,11 +126,11 @@ The work is C# on .NET inside `src/CertDownloader.Sync/LinkedIn/`, with tests in
     - _Requirements: 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 7.2, 7.3, 7.4, 7.5, 9.1, 9.2, 9.4_
 
 - [ ] 12. Document the command
-  - [ ] 12.1 Add a "Syncing Back4App to LinkedIn" section to `README.md` with the command, options, read-only REST key setup, add and edit behavior, the ledger location, and the terms-of-service notice
+  - [ ] 12.1 Add a "Syncing Supabase to LinkedIn" section to `README.md` with the command, options, read-only publishable key setup, add and edit behavior, the ledger location, and the terms-of-service notice
     - _Requirements: 12.4_
 
 - [ ] 13. Final checkpoint
-  - Run `dotnet test`, then run `linkedin-sync microsoft --dry-run` against the real Back4App class, and ask the user to run one real certification through LinkedIn as a manual smoke test.
+  - Run `dotnet test`, then run `linkedin-sync microsoft --dry-run` against the real Supabase table, and ask the user to run one real certification through LinkedIn as a manual smoke test.
 
 ## Notes
 

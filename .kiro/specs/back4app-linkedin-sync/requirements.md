@@ -2,24 +2,24 @@
 
 ## Introduction
 
-This feature keeps the user's LinkedIn certifications in step with the certifications stored in Back4App. The LinkedIn Sync Tool reads the records from the Back4App class that `CertDownloader.Sync` already populates, then drives a browser session in which the user is logged in to LinkedIn. For each record it either adds a new certification through LinkedIn's "Add license or certification" form, or edits the existing LinkedIn entry when the Back4App record has changed since the last sync. The main case for editing is a renewal, where the expiration date was extended.
+This feature keeps the user's LinkedIn certifications in step with the certifications stored in Supabase. The LinkedIn Sync Tool reads the records from the Supabase table that `CertDownloader.Sync` already populates, then drives a browser session in which the user is logged in to LinkedIn. For each record it either adds a new certification through LinkedIn's "Add license or certification" form, or edits the existing LinkedIn entry when the Supabase record has changed since the last sync. The main case for editing is a renewal, where the expiration date was extended.
 
 LinkedIn offers no public API for writing certifications to a personal profile, so the tool uses browser automation with Playwright. Automating the LinkedIn web interface may conflict with LinkedIn's terms of service, and the interface can change without notice. The tool therefore runs only on the user's explicit command, acts only on the user's own profile, never handles the LinkedIn password, and runs at a deliberately low pace.
 
 Scope:
 
-- Back4App to LinkedIn, one direction. Back4App is read only and wins every conflict.
+- Supabase to LinkedIn, one direction. Supabase is read only and wins every conflict.
 - Operations: add a missing certification, edit a certification the tool added or adopted earlier. The tool never deletes a LinkedIn entry.
 - Fields synced: name, issuing organization, issue date, expiration date, credential URL.
-- A value that is absent in Back4App never clears a value on LinkedIn.
+- A value that is absent in Supabase never clears a value on LinkedIn.
 
 ## Glossary
 
-- **LinkedIn_Sync_Tool**: The console command that reads certifications from Back4App and adds or edits them on the LinkedIn profile.
-- **Back4App**: The hosted Parse Server database that stores the certification records.
-- **Certification_Record**: A Back4App object with the fields `Source`, `SourceCertificationId`, `Name`, `Link`, `AchievedDate` and `Expiration`.
-- **Back4App_Settings**: The environment variables `BACK4APP_APP_ID`, `BACK4APP_REST_API_KEY`, `BACK4APP_SERVER_URL` and `BACK4APP_CLASS_NAME` that already configure `CertDownloader.Sync`.
-- **Master_Key**: The optional Back4App master key in `BACK4APP_MASTER_KEY`, which bypasses class-level permissions and ACLs and which `CertDownloader.Sync` uses for writes.
+- **LinkedIn_Sync_Tool**: The console command that reads certifications from Supabase and adds or edits them on the LinkedIn profile.
+- **Supabase**: The hosted Postgres database, reached through its REST API (PostgREST), that stores the certification records.
+- **Certification_Record**: A row of the Supabase table with the fields `Source`, `SourceCertificationId`, `Name`, `Link`, `AchievedDate` and `Expiration` (columns `source`, `source_certification_id`, `name`, `link`, `achieved_date`, `expiration`).
+- **Supabase_Settings**: The environment variables `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_TABLE` that configure the read-only access of `linkedin-sync`.
+- **Secret_Key**: The Supabase secret key in `SUPABASE_SECRET_KEY`, which bypasses Row Level Security and which `CertDownloader.Sync` uses for writes.
 - **Browser_Session**: A Playwright-controlled Chromium window with a persistent profile directory in which the user is logged in to LinkedIn.
 - **Profile_Directory**: The local directory that stores the Browser_Session cookies and state between runs.
 - **Sync_Key**: The string `Source:SourceCertificationId` that uniquely identifies a Certification_Record.
@@ -38,21 +38,21 @@ Scope:
 
 ## Requirements
 
-### Requirement 1: Read certifications from Back4App
+### Requirement 1: Read certifications from Supabase
 
-**User Story:** As a certification holder, I want the tool to read my certifications from Back4App, so that LinkedIn is filled from the same data I already keep.
+**User Story:** As a certification holder, I want the tool to read my certifications from Supabase, so that LinkedIn is filled from the same data I already keep.
 
 #### Acceptance Criteria
 
-1. WHEN the user runs the `linkedin-sync` command for a provider, THE LinkedIn_Sync_Tool SHALL fetch every Certification_Record of that provider from Back4App.
-2. THE LinkedIn_Sync_Tool SHALL read the Back4App connection values from the Back4App_Settings.
-3. IF a required Back4App_Settings value is missing or invalid, THEN THE LinkedIn_Sync_Tool SHALL print the name of the offending variable and exit with a non-zero code before opening the Browser_Session.
-4. IF the Back4App request fails after the configured retries, THEN THE LinkedIn_Sync_Tool SHALL print the failure reason and exit with a non-zero code before opening the Browser_Session.
-5. THE LinkedIn_Sync_Tool SHALL send only read requests to Back4App.
-6. THE LinkedIn_Sync_Tool SHALL authenticate to Back4App with the REST API key only.
-7. THE LinkedIn_Sync_Tool SHALL NOT require, read or send the Master_Key, and SHALL ignore `BACK4APP_MASTER_KEY` when it is set.
-8. IF Back4App rejects a read request with a permission error, THEN THE LinkedIn_Sync_Tool SHALL print that the class must allow read access for the REST API key and exit with a non-zero code before opening the Browser_Session.
-9. THE LinkedIn_Sync_Tool SHALL NOT print the Back4App keys in any output.
+1. WHEN the user runs the `linkedin-sync` command for a provider, THE LinkedIn_Sync_Tool SHALL fetch every Certification_Record of that provider from Supabase.
+2. THE LinkedIn_Sync_Tool SHALL read the Supabase connection values from the Supabase_Settings.
+3. IF a required Supabase_Settings value is missing or invalid, THEN THE LinkedIn_Sync_Tool SHALL print the name of the offending variable and exit with a non-zero code before opening the Browser_Session.
+4. IF the Supabase request fails after the configured retries, THEN THE LinkedIn_Sync_Tool SHALL print the failure reason and exit with a non-zero code before opening the Browser_Session.
+5. THE LinkedIn_Sync_Tool SHALL send only read requests to Supabase.
+6. THE LinkedIn_Sync_Tool SHALL authenticate to Supabase with the publishable key only, sent in the `apikey` header.
+7. THE LinkedIn_Sync_Tool SHALL NOT require, read or send the Secret_Key, and SHALL ignore `SUPABASE_SECRET_KEY` when it is set.
+8. IF Supabase rejects a read request with HTTP 401 or 403, THEN THE LinkedIn_Sync_Tool SHALL print that the table needs a select policy for the `anon` role and exit with a non-zero code before opening the Browser_Session.
+9. THE LinkedIn_Sync_Tool SHALL NOT print the Supabase keys in any output.
 
 ### Requirement 2: Plan additions and updates
 
@@ -66,13 +66,13 @@ Scope:
 4. WHEN a Certification_Record has a Sync_Key that is in the Sync_Ledger and no Changed_Field, THE LinkedIn_Sync_Tool SHALL classify it as unchanged and perform no LinkedIn write for it.
 5. WHEN the Sync_Ledger file does not exist, THE LinkedIn_Sync_Tool SHALL treat every Certification_Record as a candidate for a Pending_Add.
 6. IF the Sync_Ledger file exists but cannot be parsed, THEN THE LinkedIn_Sync_Tool SHALL print the file path and exit with a non-zero code without modifying the file.
-7. WHEN the user runs the command twice with unchanged Back4App data and every first-run write succeeded, THE LinkedIn_Sync_Tool SHALL perform no LinkedIn write on the second run.
+7. WHEN the user runs the command twice with unchanged Supabase data and every first-run write succeeded, THE LinkedIn_Sync_Tool SHALL perform no LinkedIn write on the second run.
 8. WHERE the user passes `--force <Sync_Key>`, THE LinkedIn_Sync_Tool SHALL treat the Certification_Record with that Sync_Key as a Pending_Update for all synced fields, even when it has no Changed_Field.
 9. WHERE the user passes `--limit <n>`, THE LinkedIn_Sync_Tool SHALL perform at most `n` LinkedIn write operations in that run.
 
-### Requirement 3: Detect changes between Back4App and the Synced_Snapshot
+### Requirement 3: Detect changes between Supabase and the Synced_Snapshot
 
-**User Story:** As a certification holder, I want a renewed or corrected certification in Back4App to be recognized, so that LinkedIn shows the current dates.
+**User Story:** As a certification holder, I want a renewed or corrected certification in Supabase to be recognized, so that LinkedIn shows the current dates.
 
 #### Acceptance Criteria
 
@@ -111,7 +111,7 @@ Scope:
 
 ### Requirement 6: Add missing certifications
 
-**User Story:** As a certification holder, I want certifications that are not on LinkedIn yet to be added with the correct details, so that LinkedIn shows what Back4App holds.
+**User Story:** As a certification holder, I want certifications that are not on LinkedIn yet to be added with the correct details, so that LinkedIn shows what Supabase holds.
 
 #### Acceptance Criteria
 
@@ -130,7 +130,7 @@ Scope:
 
 ### Requirement 7: Update existing certifications
 
-**User Story:** As a certification holder, I want an existing LinkedIn entry edited when its Back4App record changed, so that a renewed certification shows its new expiration date without a duplicate.
+**User Story:** As a certification holder, I want an existing LinkedIn entry edited when its Supabase record changed, so that a renewed certification shows its new expiration date without a duplicate.
 
 #### Acceptance Criteria
 
@@ -140,7 +140,7 @@ Scope:
 4. WHEN the expiration date is a Changed_Field and the Edit_Form has "This credential does not expire" checked, THE LinkedIn_Sync_Tool SHALL uncheck it before entering the expiration month and year.
 5. WHEN the Edit_Form is changed, THE LinkedIn_Sync_Tool SHALL save it and confirm that LinkedIn shows the new values in the Profile_Entry.
 6. IF the Profile_Entry of a Pending_Update cannot be located, THEN THE LinkedIn_Sync_Tool SHALL mark the record as failed with the reason "profile entry not found" and SHALL NOT add a new entry for it.
-7. IF the Profile_Entry of a Pending_Update was edited on LinkedIn by the user so that it no longer matches the Synced_Snapshot, THEN THE LinkedIn_Sync_Tool SHALL overwrite the Changed_Fields with the Back4App values.
+7. IF the Profile_Entry of a Pending_Update was edited on LinkedIn by the user so that it no longer matches the Synced_Snapshot, THEN THE LinkedIn_Sync_Tool SHALL overwrite the Changed_Fields with the Supabase values.
 8. THE LinkedIn_Sync_Tool SHALL edit only Profile_Entries whose Sync_Key is in the Sync_Ledger.
 9. THE LinkedIn_Sync_Tool SHALL NOT delete any Profile_Entry.
 

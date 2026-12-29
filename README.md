@@ -96,9 +96,9 @@ Use `--no-progress` to write no progress output at all. Results, standard output
 | 2 | Login required. Run `login <provider>`. |
 | 3 | Configuration error or unknown provider |
 
-## Syncing the manifest to Back4App
+## Syncing the manifest to Supabase
 
-`CertDownloader.Sync` is a separate console project. It reads `manifest.json` and copies the entries to a Back4App (Parse Server) database through the Parse REST API. Only metadata is synced. PDF files are not uploaded.
+`CertDownloader.Sync` is a separate console project. It reads `manifest.json` and copies the entries to a Supabase (Postgres) table through the PostgREST API. Only metadata is synced. PDF files are not uploaded.
 
 ```powershell
 dotnet run --project src/CertDownloader.Sync -- sync <provider> [--output <dir>] [--dry-run]
@@ -106,46 +106,61 @@ dotnet run --project src/CertDownloader.Sync -- sync <provider> [--output <dir>]
 
 - `<provider>`: the provider name, for example `microsoft`. The manifest is read from `<output>/<provider>/manifest.json`.
 - `--output`: overrides `outputDirectory` from `certdownloader.json`.
-- `--dry-run`: computes the plan and prints the number of entries to create, update and leave unchanged. Nothing is written to Back4App.
+- `--dry-run`: computes the plan and prints the number of entries to create, update and leave unchanged. Nothing is written to Supabase.
 
-The sync is idempotent. A second run with the same manifest creates and updates nothing. Records in Back4App that have no matching manifest entry are left untouched. Failed requests (HTTP 429, 500, 502, 503, 504, or a network error) are retried up to 3 attempts in total with exponential backoff. Writes are sent in batches of at most 50.
+The sync is idempotent. A second run with the same manifest creates and updates nothing. Rows that have no matching manifest entry are left untouched. Failed requests (HTTP 429, 500, 502, 503, 504, or a network error) are retried up to 3 attempts in total with exponential backoff. Writes are sent in batches of at most 50.
+
+### Table and schema
+This tool does not create the table. Another component manages it. The tool reads and writes the table in the `api` schema, which must be exposed in the Supabase API settings. It sends the `Accept-Profile: api` and `Content-Profile: api` headers.
 
 ### Environment variables
 
-Credentials are read from the environment, never from a file. The application id and REST API key are not printed.
+Credentials are read from the environment, never from a file. Keys are not printed.
 
-| Variable | Meaning |
-|---|---|
-| `BACK4APP_APP_ID` | Back4App application id. Required. |
-| `BACK4APP_REST_API_KEY` | Back4App REST API key. Required unless `BACK4APP_MASTER_KEY` is set. |
-| `BACK4APP_MASTER_KEY` | Optional Back4App master key. When set, it is sent instead of the REST API key, which bypasses class-level permissions and ACLs. Use it when the class is locked to public writes (`Permission denied (code 101)`). It grants full access to the app: keep it out of shell history, scripts and CI logs. It is never printed. |
-| `BACK4APP_SERVER_URL` | Parse server URL. Must be an absolute HTTPS URL. Default `https://parseapi.back4app.com`. |
-| `BACK4APP_CLASS_NAME` | Parse class that holds the records. Default `Certification`. |
+| Command | Variable | Meaning |
+|---|---|---|
+| `sync` | `SUPABASE_URL` | Project URL, for example `https://<ref>.supabase.co`. Required. Must be an absolute HTTPS URL. |
+| `sync` | `SUPABASE_SECRET_KEY` | Secret key. Required. |
+| `sync` | `SUPABASE_TABLE` | Optional table name. Default `certifications`. Letters, digits and underscores only, up to 63 characters, not starting with a digit. |
+| `linkedin-sync` | `SUPABASE_URL` | Same as above. Required. |
+| `linkedin-sync` | `SUPABASE_PUBLISHABLE_KEY` | Publishable key. Required. |
+| `linkedin-sync` | `SUPABASE_TABLE` | Optional, same as above. |
 
 ```powershell
-$env:BACK4APP_APP_ID = "<application id>"
-$env:BACK4APP_REST_API_KEY = "<REST API key>"
+$env:SUPABASE_URL = "https://<ref>.supabase.co"
+$env:SUPABASE_SECRET_KEY = "<secret key>"
 dotnet run --project src/CertDownloader.Sync -- sync microsoft --dry-run
 ```
 
-### Parse class fields
-Each manifest entry maps to one object of the class. An existing object is matched by `Source` and `SourceCertificationId`. `Source` is the provider mapped to a label (`microsoft` becomes `Azure`; other providers keep their name). For Microsoft, `SourceCertificationId` is the Credential ID shown on the certification page. When a manifest entry has none (downloaded before this field existed), `CertificationId` is used instead.
-| Field | Type | Source |
+### Secret key and publishable key
+
+- The Secret_Key bypasses Row Level Security and can read and write every row. Only `sync` uses it. Keep it out of shell history, scripts, CI logs and client-side code.
+- The Publishable_Key is subject to Row Level Security and is safe to expose. `linkedin-sync` uses it to read rows.
+
+Access depends on the Row Level Security policies set by the component that manages the table. Do not store data in this table that you do not want readable by anyone who has the publishable key.
+
+### Table columns
+
+Each manifest entry maps to one row. A row is matched by `source` and `source_certification_id`, which are unique together. `source` is the provider mapped to a label (`microsoft` becomes `Azure`; other providers keep their name). For Microsoft, `source_certification_id` is the Credential ID shown on the certification page. When a manifest entry has none, `CertificationId` is used instead.
+
+| Column | Type | Source |
 |---|---|---|
-| `Source` | String | Provider mapped to a source label (`microsoft` is `Azure`). Records are queried by this field. |
-| `SourceCertificationId` | String | Manifest `SourceCertificationId` (Microsoft Credential ID). |
-| `Name` | String | Certification title. |
-| `Link` | String | Manifest share link. |
-| `AchievedDate` | Date | Manifest `StartDate`, written as 00:00:00.000 UTC of that date. |
-| `Expiration` | Date | Manifest `ExpirationDate`, written as 00:00:00.000 UTC of that date. |
-A record is updated when `Name` differs, or when the manifest has a link or date that differs from the stored one. Dates are compared by UTC calendar date, so a stored time of day does not cause an update, and an unchanged date is not rewritten. A value missing from the manifest never clears the stored value. Sync writes no other fields.
+| `source` | text | Provider mapped to a source label (`microsoft` is `Azure`). |
+| `source_certification_id` | text | Manifest `SourceCertificationId` (Microsoft Credential ID). |
+| `name` | text | Certification title. |
+| `link` | text | Manifest share link. |
+| `achieved_date` | date | Manifest `StartDate`. |
+| `expiration` | date | Manifest `ExpirationDate`. |
+
+A row is updated when `name` differs, or when the manifest has a link or date that differs from the stored one. A value missing from the manifest never clears the stored value. Sync writes no other columns.
+
 ### Sync exit codes
 
 | Code | Meaning |
 |---|---|
 | 0 | Success, or the manifest has no entries |
 | 1 | One or more entries failed to sync. The failed keys and messages are printed. |
-| 3 | Configuration error: missing manifest, invalid manifest JSON, missing credentials, non-HTTPS server URL, duplicate sync key, or authentication failure (HTTP 401 or 403) |
+| 3 | Configuration error: missing manifest, invalid manifest JSON, missing or invalid settings, duplicate sync key, or authentication failure (HTTP 401 or 403) |
 | 130 | Cancelled with Ctrl+C |
 
 ## Output layout and manifest
@@ -187,3 +202,14 @@ Each certification gets its own folder. File names are sanitized, and the folder
 3. **Add config** under `providers` in `certdownloader.json`, for example `"aws": { "credentialsUrl": "...", "selectors": {} }`. Read it in the provider with `config.GetProvider("aws")`.
 
 The orchestrator handles skipping, retries, PDF validation, hashing, and the manifest, so a provider only needs to implement the site-specific steps.
+
+## Credly sync
+`src/CertDownloader.Credly` pulls your public Credly badges and syncs them to the same Supabase `certifications` table as `CertDownloader.Sync`, with `source = 'Credly'`. Only badges with `type_category = Certification` that have not expired are kept. Existing rows are matched on `(source, source_certification_id)`.
+
+```powershell
+dotnet run --project src/CertDownloader.Credly -- --user <credly-username> [--dry-run]
+```
+
+It reads `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (and optionally `SUPABASE_TABLE`) from the environment. `--user` can be replaced by `CREDLY_USERNAME`.
+
+The workflow `.github/workflows/credly-sync.yml` runs it daily at 02:00 UTC and on demand (with an optional dry run). Set the repository secrets `SUPABASE_URL` and `SUPABASE_SECRET_KEY` and the repository variable `CREDLY_USERNAME`.

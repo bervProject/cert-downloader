@@ -1,0 +1,481 @@
+{
+  "pbtResults": {
+    "1.4 Write property test for read-only settings": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522406614
+    },
+    "1.3 Write property test for write-settings validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522406648
+    },
+    "2.3 Write property test for the update payload": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522419578
+    },
+    "2.2 Write property test for the create payload": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522428114
+    },
+    "2.4 Write property test for the row round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522500111
+    },
+    "3.3 Write property test for headers and methods": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522610282
+    },
+    "3.2 Write property test for paged reads": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522613582
+    },
+    "5.3 Write property test for secret redaction": {
+      "status": "passed",
+      "lastRunTimestamp": 1798522808504
+    }
+  },
+  "executionHistory": {
+    "1.1 Rename `Back4AppSettings` to `SupabaseSettings`, `Back4AppClient` to `SupabaseClient`, `IBack4AppClient` to `ICertificationStore`, `ObjectId` to `Id` on `RemoteRecord` and `UpdateAction`, and in tests `FakeBack4AppClient` to `FakeCertificationStore` and the `Back4AppSettings*Tests` classes to `SupabaseSettings*Tests`, using the rename and move tools so references update; rename the files to match": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521907380
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521922852
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521999268
+      }
+    ],
+    "1.2 Implement `SupabaseSettings` with `FromEnvironment` (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_TABLE`) and `FromEnvironmentReadOnly` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_TABLE`, never reading the secret key), HTTPS URL validation with trailing slash and `/rest/v1` normalization, table identifier validation `^[A-Za-z_][A-Za-z0-9_]{0,62}$`, the default table `certifications`, and a `ToString` that hides the key; remove the `BACK4APP_*` constants and master key support": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521908806
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522006804
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522082528
+      }
+    ],
+    "1.3 Write property test for write-settings validation": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521909059
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522365408
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522445641
+      }
+    ],
+    "1.4 Write property test for read-only settings": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521909326
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522366950
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522446109
+      }
+    ],
+    "1.5 Write example tests for reading the three variables, the default table name, and an unset `SUPABASE_TABLE`": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521909510
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522368263
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522533863
+      }
+    ],
+    "2.1 Rewrite `RecordMapper` for the Supabase columns: `ToCreatePayload` (source, source_certification_id, name, optional link, achieved_date, expiration), `ToUpdatePayload` (name always, other fields only when present and different, never null), `FromJson` (row to `RemoteRecord`, `date` strings parsed as `yyyy-MM-dd`, null or missing optional columns as no value, `FormatException` for a row without `id`, `source` or `source_certification_id`), and drop the Parse date helpers": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521909655
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522009897
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522083856
+      }
+    ],
+    "2.2 Write property test for the create payload": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521909829
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522370393
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522446834
+      }
+    ],
+    "2.3 Write property test for the update payload": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521909972
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522371750
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522447300
+      }
+    ],
+    "2.4 Write property test for the row round trip": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910071
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522457180
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522534655
+      }
+    ],
+    "3.1 Rewrite `SupabaseClient`: paged `GET` with `select`, `source=eq.<Source>`, `order=id`, `limit=1000` and `offset` until an empty page; `WriteBatchAsync` sending one `POST` per create and one `PATCH ?id=eq.<id>` with `Prefer: return=representation` per update (empty result means \"row not found\"), converting a `BackendRequestException` of one write into a failed `WriteResult`; `apikey` header on every request and `Authorization: Bearer` only for JWT-shaped keys; retry of 429, 500, 502, 503, 504 and network errors for 3 attempts with injectable delay; 401 and 403 as `BackendAuthenticationException`; PostgREST error messages formatted as `message (code <code>)`; key scrubbed from every message": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910219
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522097415
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522355381
+      }
+    ],
+    "3.2 Write property test for paged reads": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910367
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522542478
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522627566
+      }
+    ],
+    "3.3 Write property test for headers and methods": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910510
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522544395
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522627866
+      }
+    ],
+    "3.4 Write example tests with a fake `HttpMessageHandler` for 401 and 403 (no retry), 429 and 5xx (3 attempts, no real sleep), 400 and 409 (no retry, message shown), one request per write in plan order, a failing write not stopping the others, and an update that matches no row": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910610
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522546298
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522628639
+      }
+    ],
+    "4. Checkpoint: settings, mapper and client": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910722
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522637091
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522682867
+      }
+    ],
+    "5.1 Update `SyncCommand` and `Program.cs` to use `SupabaseSettings.FromEnvironment` and `SupabaseClient`, redact the API key, change the command description to Supabase, keep the `<provider>`, `--output` and `--dry-run` arguments, and keep the exit codes 0, 1, 3 and 130": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910835
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522692808
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522754942
+      }
+    ],
+    "5.2 Re-tag and adapt the existing planner, idempotence, failure isolation and dry-run property tests to the renamed types": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521910945
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522760788
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522869667
+      }
+    ],
+    "5.3 Write property test for secret redaction": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521911071
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522762304
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522870306
+      }
+    ],
+    "5.4 Write example tests for the summary and exit codes, a duplicate Sync_Key exiting with code 3 before any write, an authentication error exiting with code 3, and that `sync` still parses `<provider>`, `--output` and `--dry-run`": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521911256
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522764453
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522871256
+      }
+    ],
+    "6.1 Create `supabase/migrations/20261229000000_create_certifications.sql` with the table, the unique constraint, Row Level Security, the select policy for `anon` and `authenticated`, the grants, and no insert, update or delete policy": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521911426
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522011464
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522084537
+      }
+    ],
+    "6.2 Write an example test that reads the migration file and checks the columns, the unique constraint, the RLS statement, the select policy and the absence of write policies": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521911613
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522458911
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522535246
+      }
+    ],
+    "6.3 Replace the \"Syncing the manifest to Back4App\" section of `README.md` with a Supabase section: applying the migration, the environment variables per command, Secret_Key versus Publishable_Key, the effect of the select policy, and a note that existing Back4App data is not copied and `sync` repopulates the table": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521911771
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522766864
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522872044
+      }
+    ],
+    "6.4 Update the `back4app-linkedin-sync` spec files with the Supabase replacements from the \"LinkedIn spec deltas\" table of this design (settings factory, environment variables, client name, 401 and 403 message, header rule), so the LinkedIn command is implemented against Supabase": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521911906
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522768777
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522872791
+      }
+    ],
+    "6.5 Search `src`, `tests` and `README.md` for `Back4App`, `BACK4APP`, `Parse` and `objectId`, and remove every remaining reference": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521912054
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522877869
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522963953
+      }
+    ],
+    "7. Final checkpoint": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798521912198
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522968390
+      },
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798523020672
+      }
+    ],
+    "1. Rename types and implement Supabase settings": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522533947
+      }
+    ],
+    "2. Implement record mapping": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522534720
+      }
+    ],
+    "3. Implement the Supabase client": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522628711
+      }
+    ],
+    "5. Wire the commands and verify sync behavior": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522871395
+      }
+    ],
+    "6. Add the database migration, documentation and cleanup": [
+      {
+        "executionId": "60eea6eb-6f09-4ed7-bf17-60cbb66deabf",
+        "chatSessionId": "sess_5b8fbccd-8283-4398-b335-07a1cb51b561",
+        "timestamp": 1798522964106
+      }
+    ]
+  }
+}

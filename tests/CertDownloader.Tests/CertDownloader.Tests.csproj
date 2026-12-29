@@ -28,6 +28,7 @@
     <ProjectReference Include="..\..\src\CertDownloader.Cli\CertDownloader.Cli.csproj" />
     <ProjectReference Include="..\..\src\CertDownloader.Providers.Microsoft\CertDownloader.Providers.Microsoft.csproj" />
     <ProjectReference Include="..\..\src\CertDownloader.Sync\CertDownloader.Sync.csproj" />
+    <ProjectReference Include="..\..\src\CertDownloader.Credly\CertDownloader.Credly.csproj" />
   </ItemGroup>
 
 </Project>
